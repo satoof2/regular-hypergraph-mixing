@@ -1,0 +1,42 @@
+\section{Proposed extension to almost regular degrees}
+This separate argument has not undergone the same independent check as the main theorem. Fix the degree of each labeled vertex with $\max d_i-\min d_i\le1$. Let $m=\sum d_i/r$ and use $b_i=d_i$ if $m\le\binom nr/2$, otherwise $b_i=D-d_i$ for every vertex. Set $N=\sum b_i$, $q=N/n$, $k=N/r$, with $p,A$ as in Section 1. We propose that Theorem~\ref{th} holds with these parameters, including the existence of an approximate spectral point at interior densities. We do not assert equal relative errors for individual pairs.
+
+\paragraph{Boundary and lower estimate.}
+The lift has $k!(r!)^k\prod_i b_i!$ preimages. If $\min b_i=0$, the positive vertices form a partition of $N\ge2r$ points into equal blocks. Project unit-rate transpositions of the complete graph on $N$ seats. Within-block moves vanish and the induced Laplacian is $L$. Its gap is at least $N$ by the interchange theorem \cite{clr}. A fixed pair changes from together to apart at rate $2(N-r)$ and back at $2(r-1)$, giving eigenvalue $2(N-1)$. These imply \eqref{gap} even for bounded $N$.
+
+Otherwise $q\ge1$ and $\max b_i\le2q$, so the counts in Section 3 still apply up to constant factors. Use directed exclusive counts $h_{ij}$ as before, and let $a_{ij}(I)$ count those exclusive sets containing $I-i$. Set $w_{ij}=(h_{ij}+h_{ji})/(2q)$. For $i\in I,j\notin I$ the contribution to $LY_I$ is
+\begin{align*}
+ &h_{ji}a_{ij}(I)-h_{ij}a_{ji}(I-i+j)\\
+ &\quad=q w_{ij}(Y_I-Y_{I-i+j})
+ +\tfrac12(b_j-b_i)(a_{ij}(I)+a_{ji}(I-i+j)).
+\end{align*}
+Indeed $h_{ij}-h_{ji}=b_i-b_j$ and the difference of restricted counts cancels common residuals. For $q\to\infty$ the normalized error in \eqref{code} is $O_r(1/q)$ and $C_1(i)=p+O_r(n^{1-r})$. The link distance has row correction $(r-1)b_i/N$ and $w_{ij}\le1+1/q$. The random tuple still has edge probability $p$. Hence the row lower bound and the interior comparison \eqref{poin} persist.
+
+For $p\to0$, incoming terms are bounded by $(1+1/q)C_{\ell-1}$ with additive error $O_r(1/q+1/n)$, giving \eqref{sparse} when $q\to\infty$. For bounded $q$ simply use $\Delta\le2q$. In the interior $1/q=O_{r,\eta}(1/n)$, so the rooted square induction has the same error order. The diagonal of $B$ becomes $p(1-p)+(1-2p)(C_1(i)-p)$, still constant in the state. Subtracting the common link from the mean of the two link densities gives the same off-diagonal formula for $w$. Simultaneous changes still cost $O_r(q+1)$, so the drift for $B$ has the same $O_{r,\eta}(1/n)$ error. The successive bounds on the global average, rows and entries yield \eqref{weight} and \eqref{pattern}. The seat expansion depends on total $N$, the sparse exceptional counts are $O_r(q(1+\Delta))$, and the three-seat and shared-block calculations require no equality of token counts. This proves the lower estimate.
+
+\paragraph{Upper estimate without assuming pair means.}
+Write $Y$ for the pair vector and put
+\[
+ T=Y-\frac{(r-1)q}{n-1}\mathbf 1,\quad H=\mu\norm T^2,\qquad
+ B_0=\mu\ip T{\calL T}.
+\]
+Use counting measure on pairs. The row sums $t_i=(r-1)(b_i-q)$ are bounded. We have $B_0=\Theta(N)$. Indeed a vertex-disjoint active pair of edges gives squared change $4(r-1)$, and intersecting inputs cost $O_r(Nq)$ proposals. In the sparse regime each first seat has $O_r(q\Delta)$ partners blocked by existing outputs, negligible on average by \eqref{sparse}. In the interior the two present and two absent tests on distinct vertices have average $p^2(1-p)^2+o(1)$ by \eqref{pattern}. Thus there are on average $\Theta(N^2)$ active proposals. Divide the summed squared changes by $2N$.
+
+For $q\to\infty$ the directed identity above gives
+\[
+ \calL T=Q_wT+e,\qquad |e_{ij}|\le C_r(Y_{ij}/q+1/n),\qquad
+ 0\preceq Q_w\preceq(1+1/q)Q_1 .
+\]
+Here incoming pair counts sum to at most $(r-1)b_i$ or $(r-1)b_j$. Writing each directed term as $h_{ji}(Y_I-Y_{I-i+j})+(b_j-b_i)a_{ji}(I-i+j)$ and using the outgoing row bound gives $(\calL Y)_{ij}\ge cY_{ij}-C_r q/n$. Multiply by $Y_{ij}$ and sum, using $\sum Y_{ij}=(r-1)N/2$ and $\mu\ip Y{\calL Y}=B_0$. We obtain
+\[
+ \mu\norm Y^2=O_r(N(1+q/n)),\qquad \mu\norm e^2=O_r(N/q^2+1)=o(N).
+\]
+Expanding $|T_{ij}|\le Y_{ij}+O_r(q/n)$ gives $\mu|\ip T e|=O_r(N/q+N/n)=o(N)$. Thus $\mu\norm{Q_wT}^2\le2(1+1/q)(B_0+o(N))$. The energy-weighted spectral average $\mu\norm{\calL T}^2/B_0$ bounds the gap above by $2+o(1)$, sufficient in the sparse regime.
+
+At interior density $H=\Theta(N)$. The lower estimate follows from $B_0\le2(1+1/q)H+o(N)$. For the other direction extend by a zero diagonal and apply \eqref{poin} to each row. Subtracting the row means costs $O_r(1)$ and omitting transitions to the diagonal costs $O_r(H/n)$, giving $B_0+o(N)\ge cH-O_r(1+H/n)$. Now $E_T$ is admissible in \eqref{weight}. Since
+\[
+ (Q_1T)_{ij}=2(n-1)T_{ij}/n-(t_i+t_j)/n,
+\]
+the final term has bounded squared norm. The comparison from Section 6 therefore gives $\mu\norm{(\calL-2(1-p))T}^2=o(H)$. This proves the spectral assertion.
+
+For bounded positive $q$, $\sum_{j\ne i}h_{ji}=N-O_r(1)$ with constants also depending on the degree bound. Indeed co-occurrences sum to $(r-1)b_i$ and common links to at most $b_i\Delta$. Excluding the other member of a pair costs only a bounded amount. Each coordinate has outgoing contribution $NY_I+O(1)$ before normalization and incoming contribution $O(1)$ by bounded row sums. Thus $\calL T=2T+O(1/n)$ entrywise. Total squared error is bounded and $H=O(N)$ by bounded codegrees. Since $B_0=\Theta(N)$, also $H=\Theta(N)$, giving the required upper estimate. Subsequence selection exhausts the regimes, and the state-count argument for mixing is unchanged.

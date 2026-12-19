@@ -1,0 +1,36 @@
+# Rapid mixing of the switch chain for simple regular uniform hypergraphs
+
+[Read the working paper (PDF)](main.pdf) · [Main proof](main.tex) · [Interior densities](constant.tex) · [Almost regular degrees](degrees.tex)
+
+How quickly can two random edges exchange vertices and erase the memory of an initial hypergraph? The chain studied here preserves each labeled vertex degree and forbids duplicate edges at every step. It stays put with probability one half. Otherwise it proposes an unordered pair of distinct edges and one uniform vertex from each. A rejected proposal counts as a step.
+
+For fixed uniformity $r\ge 2$, let $D=\binom{n-1}{r-1}$ be the largest possible degree. On every nontrivial feasible regular state space, Theorem 1 gives
+
+$$
+\operatorname{gap}(P)=\Theta_r\left(\frac{\min(d,D-d)}{nd^2}\right).
+$$
+
+This yields polynomial worst-start mixing throughout the degree range. At fixed interior densities the relaxation time is of order $n^r$. Determining the sharp total variation mixing time and establishing or ruling out cutoff remain open in this paper.
+
+## Reading guide
+
+| Location | Argument |
+| --- | --- |
+| Sections 1–2 | Model, connectivity, diameter and the time change under complementation |
+| Sections 3–4 | Second moments, weighted drift and rooted pattern estimates |
+| Sections 5–6 | Spectral gap bounds and pair codegrees as approximate eigenfunctions |
+| Appendix A | Proposed sharp leading constant at interior densities |
+| Appendix B | Proposed extension to prescribed degrees of width one |
+
+This is a working paper. The main all-degree argument has received a separate internal check. The two supplementary arguments have not received the same check and are independent of the proof of Theorem 1.
+
+## Reproduction
+
+Build the PDF with [Tectonic](https://tectonic-typesetting.github.io/). Run the finite checks with Python 3.9 or newer, using only the standard library.
+
+~~~sh
+tectonic main.tex
+python3 verify.py
+~~~
+
+The script enumerates five small state spaces, checks connectivity, proposal symmetry, the holding probability bound and the complement correspondence, and tests the codegree drift identity on the regular cases. These finite checks do not certify the asymptotic estimates.
