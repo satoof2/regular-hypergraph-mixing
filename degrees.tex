@@ -1,5 +1,7 @@
 \section{Proposed extension to almost regular degrees}
 This separate argument has not undergone the same independent check as the main theorem. Fix the degree of each labeled vertex with $\max d_i-\min d_i\le1$. Let $m=\sum d_i/r$ and use $b_i=d_i$ if $m\le\binom nr/2$, otherwise $b_i=D-d_i$ for every vertex. Set $N=\sum b_i$, $q=N/n$, $k=N/r$, with $p,A$ as in Section 1. We propose that Theorem~\ref{th} holds with these parameters, including the existence of an approximate spectral point at interior densities. We do not assert equal relative errors for individual pairs.
+\paragraph{Why the proof changes.}
+Vertices of different prescribed degrees cannot be interchanged by symmetry. Two consequences are important. Exclusive link counts can now differ by one, and subtracting a common scalar from the pair counts need not center each component. We keep the first discrepancy in the drift and deal with the second by using an energy quotient insensitive to constants.
 
 \paragraph{Boundary and lower estimate.}
 The lift has $k!(r!)^k\prod_i b_i!$ preimages. If $\min b_i=0$, the positive vertices form a partition of $N\ge2r$ points into equal blocks. Project unit-rate transpositions of the complete graph on $N$ seats. Within-block moves vanish and the induced Laplacian is $L$. Its gap is at least $N$ by the interchange theorem \cite{clr}. A fixed pair changes from together to apart at rate $2(N-r)$ and back at $2(r-1)$, giving eigenvalue $2(N-1)$. These imply \eqref{gap} even for bounded $N$.
@@ -20,7 +22,9 @@ Write $Y$ for the pair vector and put
  T=Y-\frac{(r-1)q}{n-1}\mathbf 1,\quad H=\mu\norm T^2,\qquad
  B_0=\mu\ip T{\calL T}.
 \]
-Use counting measure on pairs. The row sums $t_i=(r-1)(b_i-q)$ are bounded. We have $B_0=\Theta(N)$. Indeed a vertex-disjoint active pair of edges gives squared change $4(r-1)$, and intersecting inputs cost $O_r(Nq)$ proposals. In the sparse regime each first seat has $O_r(q\Delta)$ partners blocked by existing outputs, negligible on average by \eqref{sparse}. In the interior the two present and two absent tests on distinct vertices have average $p^2(1-p)^2+o(1)$ by \eqref{pattern}. Thus there are on average $\Theta(N^2)$ active proposals. Divide the summed squared changes by $2N$.
+Use counting measure on pairs. The row sums $t_i=(r-1)(b_i-q)$ are bounded. We have $B_0=\Theta(N)$. Indeed a vertex-disjoint active pair of edges gives squared change $4(r-1)$, and intersecting inputs cost $O_r(Nq)$ proposals.
+
+In the sparse regime each first seat has $O_r(q\Delta)$ partners blocked by existing outputs, negligible on average by \eqref{sparse}. In the interior the two present and two absent tests on distinct vertices have average $p^2(1-p)^2+o(1)$ by \eqref{pattern}. Thus there are on average $\Theta(N^2)$ active proposals. Divide the summed squared changes by $2N$.
 
 For $q\to\infty$ the directed identity above gives
 \[
@@ -31,12 +35,25 @@ Here incoming pair counts sum to at most $(r-1)b_i$ or $(r-1)b_j$. Writing each 
 \[
  \mu\norm Y^2=O_r(N(1+q/n)),\qquad \mu\norm e^2=O_r(N/q^2+1)=o(N).
 \]
-Expanding $|T_{ij}|\le Y_{ij}+O_r(q/n)$ gives $\mu|\ip T e|=O_r(N/q+N/n)=o(N)$. Thus $\mu\norm{Q_wT}^2\le2(1+1/q)(B_0+o(N))$. The energy-weighted spectral average $\mu\norm{\calL T}^2/B_0$ bounds the gap above by $2+o(1)$, sufficient in the sparse regime.
+Expanding $|T_{ij}|\le Y_{ij}+O_r(q/n)$ gives $\mu|\ip T e|=O_r(N/q+N/n)=o(N)$. Thus $\mu\norm{Q_wT}^2\le2(1+1/q)(B_0+o(N))$.
 
-At interior density $H=\Theta(N)$. The lower estimate follows from $B_0\le2(1+1/q)H+o(N)$. For the other direction extend by a zero diagonal and apply \eqref{poin} to each row. Subtracting the row means costs $O_r(1)$ and omitting transitions to the diagonal costs $O_r(H/n)$, giving $B_0+o(N)\ge cH-O_r(1+H/n)$. Now $E_T$ is admissible in \eqref{weight}. Since
+The energy-weighted spectral average $\mu\norm{\calL T}^2/B_0$ bounds the gap above by $2+o(1)$, sufficient in the sparse regime.
+To see why the quotient works, decompose the pair vector into orthogonal components $T_\lambda$ in the eigenspaces of $\calL$, with squared norms summed over pairs and averaged over states. The zero mode drops out of both sums, and all remaining weights are nonnegative.
+\[
+ \frac{\mu\|\calL T\|^2}{B_0}
+ =\frac{\sum_{\lambda>0}\lambda^2\|T_\lambda\|^2}
+ {\sum_{\lambda>0}\lambda\|T_\lambda\|^2}
+ \ge\gap(\calL).
+\]
+
+At interior density $H=\Theta(N)$. The lower estimate follows from $B_0\le2(1+1/q)H+o(N)$.
+
+For the other direction extend by a zero diagonal and apply \eqref{poin} to each row. Subtracting the row means costs $O_r(1)$ and omitting transitions to the diagonal costs $O_r(H/n)$, giving $B_0+o(N)\ge cH-O_r(1+H/n)$. Now $E_T$ is admissible in \eqref{weight}. Since
 \[
  (Q_1T)_{ij}=2(n-1)T_{ij}/n-(t_i+t_j)/n,
 \]
 the final term has bounded squared norm. The comparison from Section 6 therefore gives $\mu\norm{(\calL-2(1-p))T}^2=o(H)$. This proves the spectral assertion.
 
-For bounded positive $q$, $\sum_{j\ne i}h_{ji}=N-O_r(1)$ with constants also depending on the degree bound. Indeed co-occurrences sum to $(r-1)b_i$ and common links to at most $b_i\Delta$. Excluding the other member of a pair costs only a bounded amount. Each coordinate has outgoing contribution $NY_I+O(1)$ before normalization and incoming contribution $O(1)$ by bounded row sums. Thus $\calL T=2T+O(1/n)$ entrywise. Total squared error is bounded and $H=O(N)$ by bounded codegrees. Since $B_0=\Theta(N)$, also $H=\Theta(N)$, giving the required upper estimate. Subsequence selection exhausts the regimes, and the state-count argument for mixing is unchanged.
+For bounded positive $q$, $\sum_{j\ne i}h_{ji}=N-O_r(1)$ with constants also depending on the degree bound. Indeed co-occurrences sum to $(r-1)b_i$ and common links to at most $b_i\Delta$. Excluding the other member of a pair costs only a bounded amount.
+
+Each coordinate has outgoing contribution $NY_I+O(1)$ before normalization and incoming contribution $O(1)$ by bounded row sums. Thus $\calL T=2T+O(1/n)$ entrywise. Total squared error is bounded and $H=O(N)$ by bounded codegrees. Since $B_0=\Theta(N)$, also $H=\Theta(N)$, giving the required upper estimate. Subsequence selection exhausts the regimes, and the state-count argument for mixing is unchanged.

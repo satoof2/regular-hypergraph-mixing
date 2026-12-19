@@ -1,0 +1,14 @@
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{HaranoAjiMincho-Regular.otf}{
+  \setCJKmainfont[BoldFont=HaranoAjiMincho-Bold.otf]{HaranoAjiMincho-Regular.otf}
+  \setCJKsansfont[BoldFont=HaranoAjiGothic-Bold.otf]{HaranoAjiGothic-Medium.otf}
+}{
+  \setCJKmainfont[BoldFont=Hiragino Mincho ProN W6]{Hiragino Mincho ProN W3}
+  \setCJKsansfont[BoldFont=Hiragino Sans W6]{Hiragino Sans W3}
+}
+\renewcommand{\abstractname}{概要}
+\renewcommand{\proofname}{証明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\contentsname}{目次}
+\renewcommand{\baselinestretch}{1.17}

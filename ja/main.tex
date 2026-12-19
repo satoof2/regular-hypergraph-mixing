@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\input{fonts}
+\definecolor{ink}{HTML}{153955}
+\definecolor{sea}{HTML}{006B68}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={単純正則一様ハイパーグラフの交換連鎖の急速混合}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}一様ハイパーグラフの交換連鎖}
+\fancyhead[R]{\small\sffamily\color{sea}研究草稿}
+\fancyfoot[R]{\small\sffamily\thepage}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{prop}[theorem]{命題}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathcal E}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\calL}{\mathcal L}
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}単純正則一様ハイパーグラフの\\[4pt]交換連鎖の急速混合\par}
+\medskip
+{\sffamily\color{sea}疎な場合から完全系の近くまでを含む全次数評価}
+\end{center}
+\begin{abstract}
+各頂点の次数を固定したまま二辺の間で一点ずつを交換し、各時刻で辺の重複を禁じる。この連鎖について、一様度 $r$ を固定すると、実現可能な正則次数 $d$ に一様にスペクトルギャップが $\min(d,D-d)/(nd^2)$ と同じオーダーになることを示す。ここで $D=\binom{n-1}{r-1}$ である。従って最悪初期状態からも多項式時間で混合する。下界の鍵は、交換による関数の変化の二乗を重みに用いて、局所的な辺の出現頻度を評価することである。上界は二点共次数の変化から得る。付録では中間密度での先頭定数と、指定次数の幅が1以下の場合を扱う。
+\end{abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\bigskip\noindent{\sffamily\bfseries\color{ink}本文の主な記号}\par\smallskip
+\noindent\begin{tabular}{@{}lp{0.78\linewidth}@{}}\toprule
+$n,r,d,D$ & 頂点数、一辺の大きさ、指定次数、最大次数\\
+$m,k$ & 元の系の辺数、小さい側の辺数\\
+$q,N$ & 小さい側の次数、その側の席の総数\\
+$P,A$ & 遷移行列、一つの提案の確率の逆数\\
+$L,\calL$ & 正符号のラプラシアン $A(I-P)$ とその正規化 $L/N$\\
+$\pi,\mu$ & 辺族と札の配置それぞれの一様分布\\
+$E_*,E_\psi$ & 勾配の二乗または関数値の二乗を重みにした期待値\\
+$Y_I,C_\ell$ & 頂点集合の共次数とその正規化した値\\
+\bottomrule\end{tabular}
+\clearpage
+\section{交換連鎖と緩和時間}
+頂点集合を $[n]=\{1,\ldots,n\}$ とする。相異なる $m=nd/r$ 個の $r$ 元集合からなる族のうち、どの頂点も丁度 $d$ 個の集合に属するものを集めて $\Omega$ とする。各集合を辺と呼ぶ。異なる辺が何点を共有するかに制限はない。一様度 $r\ge2$ を固定し、$|\Omega|\ge2$ と仮定する。
+
+確率 $1/2$ で休止する。残りの場合は異なる二辺の無順序対を一様に選び、各辺から独立に一点ずつ一様に選ぶ。どちらの点も相手の辺の外にあり、交換でできる二辺が相異なり、いずれも交換前には存在しない場合に限り、選んだ点を交換する。棄却も一歩と数える。各提案には逆提案が一意に対応するので、遷移行列 $P$ は一様分布 $\pi$ に関して可逆である。
+\paragraph{同じ提案でも周囲の辺で結果が変わる。}
+例えば $r=3$ とし、$\{1,2,3\}$ を $123$ と略記する。辺 $123,456$ の間で $1$ と $4$ を交換すると $234,156$ になる。辺族が $\{123,456\}$ ならこの提案は通る。一方、正則な辺族 $\{123,456,234,156\}$ では同じ提案が棄却される。選ばれなかった辺が遷移の可否を決める点が解析の難しさである。
+以下の記号を用いる。
+\[
+ D=\binom{n-1}{r-1},\quad q=\min(d,D-d),\quad N=nq,\quad
+ k=N/r,\quad A=r^2m(m-1),\quad p=\frac{(r-1)!\,q}{n^{r-1}}.
+\]
+$D$ は最大次数、$q$ は元の系と補集合のうち小さい側の次数、$k$ はその辺数である。$p=q/D+O_r(n^{-1})$ である。固有値を大きい順に並べて $\gap(P)=1-\lambda_2(P)$ とし、最悪初期状態からの全変動距離による混合時間を $t_{\rm mix}$ とする。
+具体的には
+\[
+ t_{\rm mix}(\eps)=\min\{t:\max_{x\in\Omega}
+ \tfrac12\sum_{y\in\Omega}|P^t(x,y)-\pi(y)|\le\eps\}.
+\]
+緩和時間 $1/\gap(P)$ は、平均零の固有関数のうち最も遅い指数減衰の時間尺度である。本稿では、ここから全初期状態に共通の混合時間上界を得る際に、状態数の対数に相当する因子が現れる。
+\begin{theorem}\label{th}
+$n\to\infty$ のとき、実現可能な全次数に関して一様に次が成り立つ。
+\begin{equation}\label{gap}
+ (1-p)^3-o(1)\le \frac A N\gap(P)\le 2(1-p)+o(1).
+\end{equation}
+さらに $q/D\ge\delta>0$ ならば $A(I-P)/N$ は $2(1-p)$ からの距離が $o(1)$ の固有値を持つ。$0<\eps\le1/2$ に対し
+\[
+ t_{\rm mix}(\eps)=O_r\left(\frac A N
+ \left[k\log\frac{e\binom nr}{k}+\log(1/\eps)\right]\right).
+\]
+\end{theorem}
+
+従って緩和時間は半密度以下で $nd$、半密度以上で $nd^2/(D-d)$ と同じオーダーであり、中間密度では $n^r$ のオーダーとなる。補集合で解析する場合も、提案の総数には元の辺数 $m$ を使う。
+\paragraph{評価の読み方。}
+$p\le 1/2$ より下界の係数は零から離れている。$m\ge2$ で
+$A=(nd)^2(1-1/m)$ だから、式 \eqref{gap} より $\gap(P)=\Theta_r(q/(nd^2))$ となる。次の表は、互いに補集合となる場合でも時間尺度に差があることを示す。
+\begin{center}\begin{tabular}{lll}\toprule
+正則次数 & 小さい側の次数 & 緩和時間\\\midrule
+$d=1$ & $1$ & $\Theta_r(n)$\\
+$\delta D\le d\le(1-\delta)D$ & $\Theta_\delta(D)$ & $\Theta_{r,\delta}(n^r)$\\
+$d=D-1$ & $1$ & $\Theta_r(n^{2r-1})$\\\bottomrule
+\end{tabular}\end{center}
+
+\paragraph{関連研究。}
+接続行列で単純性はすべての列が異なるという条件に対応する。Fu、Qin、Wang \cite{fqw} が扱う固定周辺和の交換連鎖では重複列が許される。相異列に制限すると遷移が失われるので、そのギャップ下界を直接適用できない。Dyer ら \cite{dyer} は二部グラフの実現を生成した後に棄却判定を行う。正則な場合の同論文の定理1.4の十分条件 $\binom m2<\binom nr$ は、固定された中間密度では小さい側でも成立しない。本稿の連鎖は各時刻で単純性を保つ。
+
+\paragraph{証明の流れ。}
+有限状態空間での Bochner 型の議論 \cite{bochner} を使う。正符号のラプラシアン $L$ について、すべての関数で $\norm{Lf}^2\ge c\ip f{Lf}$ を示せば、正の固有値を持つ固有関数を代入してギャップ下界 $c$ が得られる。可換な二手を使って交換勾配の二乗で分布を重み付けする費用を抑える。この重みの下で根付きパターンを評価し、一辺を共有する二手の寄与を制御する。上界には二点共次数の緩やかな変化を用いる。付録A、Bの追加の証明案は定理~\ref{th} の証明には使わない。
+\subsection{なぜ重みを変えるのか}
+状態空間が少数の遷移でつながった二つの領域に分かれているとする。各領域で一定の値を取る関数を選べば、差が生じるのは境界を越える遷移だけである。定常確率が $o(1)$ の例外集合に、差の二乗のほぼすべてが集中する可能性がある。
+
+そこで第3節では、局所パターンを数える前に測度を変える。離れた交換で勾配が大きく変化するなら、その変化自体から必要な下界が得られる。変化が小さいなら、重みを付けた後もドリフト評価を適用できる。第4、5節は後者を扱う。第6節では重みを変えて同じ評価を使い、オーダーの一致する上界を導く。
+\section{連結性と時間の正規化}
+\begin{prop}
+指定次数列からある一頂点の項を除いたとき、残りの最大値と最小値の差が1以下なら、実現の交換グラフは連結である。直径は $r(r-1)\min(m,\binom nr-m)$ 以下である。
+\end{prop}
+\begin{proof}
+頂点数 $n$ に関する帰納法を使う。$r=1$、$n\le r$、$m=0$ のいずれかなら実現は一意である。例外頂点を $x$ とし、$x$ を含む辺から $x$ を取り除いた族（リンク）と、$x$ を含まない辺の族に分ける。リンクの目標次数 $a$ は、総和 $(r-1)d_x$ を残りの頂点にできるだけ均等に分けて作る。元の次数の降順に大きい値を割り当て、同点はラベル順とする。$a$ も $b=(d_i)_{i\ne x}-a$ も幅が1以下となる。
+
+現在のリンク次数 $c$ が $a$ と異なれば、$c_i>a_i$、$c_j<a_j$ となる二点を取る。$c_i-c_j\ge2+a_i-a_j\ge1$ であり、もう一方の族では逆向きの差が $2+b_j-b_i\ge1$ 以上となる。各族で両点を含む辺を除き、両点のリンクの共通部分を除くと、高次数側だけに付く残余集合が存在する。その辺で高次数側の点を低次数側の点に置き換える。二つを同時に行い $x$ を戻すと合法な一手になり、超過量の和が1減る。両端の実現を合わせて高々 $2(r-1)d_x$ 手で目標にそろえられる。対応する子の実現をそれぞれ帰納法でつなぐと、総手数の上界は
+\[
+ 2(r-1)d_x+(r-1)(r-2)d_x+r(r-1)(m-d_x)=r(r-1)m.
+\]
+補集合に移ると削除辺と挿入辺の役割が逆になり、次数幅の条件は保たれる。小さい側で同じ上界を使えばよい。
+\end{proof}
+
+次数 $q$ の側で各頂点に区別できる札を $q$ 枚ずつ用意し、番号付きの $k$ 組、各 $r$ 席へ配置する。単純な辺族となる配置の一様分布を $\mu$ とする。各実現の原像数は $k!(r!)^k(q!)^n$ で一定なので、辺族上の関数を配置上の関数として扱える。席の互換 $t$ が単純性を保ち、実現を変えるときに有効と呼ぶ。配置 $x$ で有効なら $g_t(x)=f(x)-f(xt)$、それ以外なら零と定める。このとき
+\[
+ Lf=\sum_tg_t=A(I-P)f,\qquad S=\mu\sum_tg_t^2=2\ip f{Lf}.
+\]
+補集合では元の交換で挿入した二辺を取り、入ってきた点を交換し直す。こうして提案の重複度まで保たれる。連結性が必要なのは辺族の空間だけである。
+\subsection{どの時計で測るか}
+小さい側の同じ半休止連鎖を $P_q$ と書く。休止確率はすでに $A$ に含まれる。特定の辺対とその上の特定の二席を引く確率は $1/(2\binom m2r^2)$ である。同じ隣接状態に複数の提案で到達する場合も、補集合では提案ごとに一対一に対応する。従って、対応する提案をすべて足すと
+\[
+ I-P=\frac{k(k-1)}{m(m-1)}(I-P_q),\qquad
+ L=r^2k(k-1)(I-P_q).
+\]
+
+\section{二次モーメントと重み付きドリフト}
+$S>0$ とする。$t$ が有効な配置全体の上で、$t$ の入力二組に触れず、交換後も $t$ が有効であるような有効手を考える。各手の率を1とした正符号のラプラシアンを $L_t$ とする。
+\paragraph{二つの平均の役割。}
+次の第一式は状態と交換の組に $g_t^2$ の重みを付けた期待値である。第二式では、入力二組を固定して他の場所を動かしたときの勾配の変化を測る。従って $J$ は $f$ の二階差分に関する量である。
+
+\[
+ E_*Y=\frac{\mu\sum_tg_t^2Y(x,t)}S,\qquad
+ J=\frac{\mu\sum_tg_t L_tg_t}{NS}.
+\]
+席 $a$ ごとに $u_a(b)=g_{(a,b)}$ と置き、対角は零とする。$z_a=\sum_b u_a(b)$、$Z_0=\mu\sum_a z_a^2$ とする。異なる四席を使い、少なくとも一組を共有し、同時に実行すると単純性が破れる順序付きの有効二手について、積 $g_tg_s$ を足したものの期待値を $M$ とする。
+\paragraph{数え方。}
+一手 $t$ は順序のない席対であるが、二乗展開の $(t,s)$ は順序付きの二手である。各状態で $a$ について足すと、一つの席対が両端から一度ずつ現れる。従って
+\[
+ \sum_a\|u_a\|_2^2=2\sum_tg_t^2,\qquad
+ \mu\sum_a\sum_{b\ne c}u_a(b)u_a(c)=Z_0-2S .
+\]
+
+\begin{lemma}\label{expand}
+$\norm{Lf}^2\ge Z_0-S+M-O_r(q+1)S+NSJ/2$.
+\end{lemma}
+\begin{proof}
+対角項は $S$、一席を共有する二手は $Z_0-2S$ を与える。四席が異なり、可換な二手が作る四隅すべてで単純性が保たれる場合、積の四隅平均は $(g_t(x)-g_t(xs))^2/4$ となる。実現を変えない互換も勾配零で含める。入力の組が互いに素で両手が有効な部分は、$L_t$ のディリクレ形式から $NSJ/2$ を与える。残る完全な四角形の寄与は非負である。
+係数 $1/4$ を確認する。$x,xt,xs,xts$ での関数値を順に $a,b,c,d$ と置く。始点を四通りに変えたときの和は
+\begin{align*}
+ &(a-b)(a-c)+(b-a)(b-d)\\
+ &\quad +(c-d)(c-a)+(d-c)(d-b)=(a-b-c+d)^2 .
+\end{align*}
+\[
+ \frac14\mu\sum_t\sum_{s:\,x\sim_{L_t}xs}(g_t(x)-g_t(xs))^2
+ =\frac12\mu\sum_t g_tL_tg_t=\frac{NSJ}{2}.
+\]
+
+入力の組が互いに素なら、四角形が完成しない条件は出力辺対 $O_t,O_s$ の共通部分が空でないことに等しい。全有効手にわたって共通辺の個数を係数にすると、非負の和 $\sum_e(\sum_{t:e\in O_t}g_t)^2$ になる。
+
+余分に数えた係数の行列の各行和は $2+r^2+4rq$ 以下である。
+
+対角が2、両出力が一致する場合は逆向きの選択が高々 $r^2$ 通りである。入力一組と出力一辺を指定すると、その組で当該辺を作る場合の相手札は高々 $q$ 枚。相手組で作る場合は共通点のうち高々 $r-1$ 通りの一点を送り、残りを含む相手組は各 $q$ 通り以下となる。二入力と二出力の四通りについて足す。対称性と $2|ab|\le a^2+b^2$ から主張の誤差を得る。
+\end{proof}
+
+各手の $M$ での相手は高々 $2(r-1)N$ 通りである。従って $J>4r+4$ なら必要な下界はすでに従う。以下、$\W$ は $J\le4r+4$ のときの $E_*$、または次の重みによる期待値を表す。
+\[
+ E_\psi Y=\frac{\mu\sum_h\psi_h^2Y}{\mu\sum_h\psi_h^2},
+ \qquad \sum_h\ip{\psi_h}{L\psi_h}=O_r(N\mu\sum_h\psi_h^2).
+\]
+$\psi=1$ とすれば $\mu$ も含まれる。
+
+\begin{lemma}[重み付き最大値]\label{drift}
+多項式個の一様有界な統計量 $Y_a$ を取り、$R=\max_aY_a\ge0$ とする。各 $a$ について一手の最大変化が $O(1/n)$、各状態で全手にわたる絶対変化の和が $O(N)$ とする。さらに
+\[
+ LY_a/N\ge bR-C(R-Y_a)-B,\qquad \W |B|=o(1),
+\]
+が成り立ち、$b$ は一様に正の下限を持ち、$C$ は一様に上から有界とする。このとき $\W R=o(1)$ である。
+\end{lemma}
+\begin{proof}
+$\lambda=\sqrt n$、$W=\sum_a e^{\lambda Y_a}$ とする。どちらのラプラシアン $L'$ についても $\mu[v^2 L'W/W]\le\ip v{L'v}$ が成り立つ。各無向辺 $xy$ で右辺から左辺を引くと $W_xW_y(v_x/W_x-v_y/W_y)^2$ になるためである。$(v,L')=(g_t,L_t)$ または $(\psi_h,L)$ として足し上げる。$L_t$ への制限で除かれる手は各状態で $O_r(N)$ 個である。指定辺を消す手は $rN$ 以下、作る手も入ってくる頂点、補完する頂点、相手札を選んで $rnq$ 以下である。入力二組に触れる手と二出力のいずれかを作る手を除けばよい。
+特に $L'=L_t$ の場合、有効な領域に制限した $\mu$ を再正規化せずに辺ごとの不等式を足すと
+\[
+ E_*\frac{L_t W}{NW}\le J,\qquad
+ E_\psi\frac{LW}{NW}\le
+ \frac{\sum_h\ip{\psi_h}{L\psi_h}}{N\mu\sum_h\psi_h^2}.
+\]
+
+$L'W/(N\lambda W)$ を展開すると、$LY_a/N$ の指数重み平均と $O(n^{-1/2})$ しか違わない。変化の二乗和は $O(N/n)$、除いた手の影響は正規化後 $O(1/n)$ である。指数重み平均と最大値の差はエントロピーの上界から $\log(\#a)/\lambda$ 以下である。ゆえに $b\W R\le\W|B|+O((1+\log n)/\sqrt n)$ となる。
+詳細を記す。$\theta_a=e^{\lambda Y_a}/W$、$\Delta_sY_a$ を交換前の値から交換後の値を引いたものとする。$\lambda\max_s|\Delta_sY_a|=O(n^{-1/2})$ なので Taylor 展開の剰余を一様に抑えられる。使った不等式は
+\begin{align*}
+ \frac{L'W}{N\lambda W}
+ &=\sum_a\theta_a\frac{LY_a}{N}
+   +O\left(\frac{\lambda}{N}\max_a\sum_s|\Delta_sY_a|^2+\frac1n\right),\\
+ 0\le R-\sum_a\theta_aY_a
+ &\le-\lambda^{-1}\sum_a\theta_a\log\theta_a
+ \le\lambda^{-1}\log(\#a).
+\end{align*}
+
+\end{proof}
+
+各辺に自由点を含む固定パターンについて、自由点を単射で割り当てて平均すれば二つの変化条件を満たす。変更された各辺に当たる割当ての割合は $O(1/n)$ である。絶対変化の和は先に単射を固定して、いずれかの辺を変える手を数えればよい。有界個の積や平均にもこの評価が使える。
+以下では次の積の公式を繰り返し使う。一方の最大変化が小さく、他方の絶対変化の和が $O(N)$ なら、末項を $N$ で割った量は小さい。一つの辺の指示関数は一度に1だけ変わり得るため、後に同時に変化する交換を別途数える。
+\[
+ L(UV)=U\,LV+V\,LU-\sum_{s\ {\text{有効}}}\Delta_sU\,\Delta_sV.
+\]
+
+\section{共次数と根付きパターン}
+辺の指示関数を $X$ とし、頂点が重複する場合は零とする。$\E$ は頂点を独立一様に選ぶ平均を表す。$i\ne j$ のとき、両点を避ける $(r-1)$ 元集合で $i$ にだけ付くものの数を $h_{ij}$ とする。正則性より $h_{ij}=h_{ji}$ である。$w_{ij}=h_{ij}/q$、$w_{ii}=0$、$s_i=\E_jw_{ij}$、$Ku(i)=\E_jw_{ij}(u_i-u_j)$ と置く。相異なる $\ell$ 点 $I$ を含む辺数を $Y_I$ とし、$C_\ell(I)=(r-\ell)!Y_I/n^{r-\ell}$ とする。重複点があれば零とする。$C_1=p$、$C_r=X$ である。$\calL=L/N$ と置くと
+\begin{equation}\label{code}
+ \calL C_\ell(I)=\sum_{i\in I}\frac1n\sum_{j\notin I}
+ w_{ij}\big(C_\ell(I)-C_\ell(I-i+j)\big).
+\end{equation}
+両側の専有集合から一つずつ選ぶと有効な交換になる。$I-i$ を含む残余集合数の差を取ると、共通リンクと両点を含む辺の寄与は相殺する。相手の選択はそれぞれ $h_{ij}$ 通りである。
+詳しくは、対 $i,j$ に関して $i$ 側だけの残余集合の族を $\mathcal D_i$ とし、$\mathcal D_j$ も同様に取る。$i\in I,j\notin I$ で $iA,jB$ を交換したときの変化を、旧値から新値を引いて数える。両点が $I$ の内側か、両点が外側の場合は寄与が零である。
+\begin{align*}
+ \sum_{A\in\mathcal D_i,B\in\mathcal D_j}
+ (\mathbf1_{I-i\subseteq A}-\mathbf1_{I-i\subseteq B})
+ &=h_{ij}(Y_I-Y_{I-i+j}),\\
+ \sum_{j\notin I-i}Y_{(I-i)+j}&=(r-\ell+1)Y_{I-i},\\
+ \E_j C_\ell((I-i)+j)&=C_{\ell-1}(I-i)\qquad(\ell\ge2).
+\end{align*}
+
+\subsection{低次共次数を一様に抑える}
+全リンクの対称差の大きさを $2q$ で割った量は擬距離 $d'$ である。非対角で $d'_{ij}=w_{ij}+Y_{ij}/q$、補正の行平均は $(r-1)/n$ である。独立一様な $r$ 点列を独立なコピーに一座標ずつ置き換える。両端の指示関数を比較すると $2p(1-p)\le2rp\E_{ij}d'_{ij}$ となる。三角不等式より各行平均は全平均の半分以上で、十分大きな $n$ では $s_i\ge c_r>0$ が成り立つ。
+一座標の置換で、旧頂点 $i$ と新頂点 $j$ を条件とすると、指示関数が変化する確率は $2q d'_{ij}(r-1)!/n^{r-1}$ である。係数 $(r-1)!$ は残余集合の並べ方の数である。両端は平均 $p$ の独立な Bernoulli 変数なので、途中の $r$ 回の置換で和の上界を取れば、上の比較が得られる。特に
+\[
+ s_i=\E_j d'_{ij}-\frac{r-1}{n}
+ \ge \frac{1-p}{2r}-\frac{r-1}{n}.
+\]
+
+$p\ge\eta>0$ の場合、補正は各成分でも $O_{r,\eta}(1/n)$ であり、
+\begin{equation}\label{poin}
+ \ip u{Ku}\ge c'_r\Var u
+\end{equation}
+が頂点の一様内積で成り立つ。実際、$d'_{ij}\ge c_r/4$ の対は直接比較できる。それ以外は正の一定割合の $l$ について $d'_{il}\ge c_r/2$ なので $d'_{jl}\ge c_r/4$ でもある。$(u_i-u_j)^2\le2[(u_i-u_l)^2+(u_l-u_j)^2]$ をこれらの $l$ で平均し、全対について足せばよい。
+
+$p\to0$ では式 \eqref{code} の各流入平均は $C_{\ell-1}(I-i)$ 以下、各流出係数は $s_i-O_r(1/n)$ 以上である。補題~\ref{drift} を $\ell=2,\ldots,r-1$ の順に適用すると
+\begin{equation}\label{sparse}
+ \W(\Delta/n)=o(1),\qquad \Delta=\max_{|I|=r-1}Y_I .
+\end{equation}
+を得る。$r=2$ では $C_1=p$ から直接従う。
+\paragraph{なぜ二重の帰納法が要るのか。}
+$p$ が正の定数のとき、流入を上から抑えるだけでは共次数が平均に近いことは示せない。そこでまず、頂点上の不等式で全点列の二乗平均を抑える。次に一点ずつ固定する。二つ目の帰納法によって、状態に応じて選ばれ得る最悪の点列にまで評価が届く。
+
+次に $p\ge\eta$ とする。相異なる点列について $R_\ell=\max_I|C_\ell(I)-p|$ と置く。$R_1=0$ から出発し、$r-1$ まで $\W R_\ell=o(1)$ を示す。相異なる点列で $U=C_\ell-p$ とし、重複時には零とする。最初の $a$ 点を相異なる根として固定し、残る座標で $U^2$ を平均して $V_a$ とする。一座標平均の絶対値は $R_{\ell-1}+O_r(1/n)$ 以下である。相異なる点列では $\calL U=\sum_iK_iU+O_r(1/n)$ であり、$K_i$ は第 $i$ 座標に作用する。重複時は乗数 $U$ が零になる。式 \eqref{poin} と二乗の公式より
+\[
+ \calL V_0\ge2\ell c'_r V_0-O_r(R_{\ell-1}+1/n).
+\]
+$a\ge1$ のとき自由座標からの主項は非負である。各固定座標の流入は Cauchy--Schwarz の不等式により、その根を解放した二乗平均の平方根以下となる。従って
+\[
+ \calL V_a\ge2ac_r V_a-2a\sqrt{\max V_{a-1}}-O_r(1/n).
+\]
+$a$ の小さい順に補題~\ref{drift} と Jensen の不等式を適用する。$a=\ell$ で帰納段階が完了する。
+最後の推論を明示する。$V_a=V_a(x;i_1,\ldots,i_a)$ と書き、$\max V_0$ は $V_0$ と読む。前段から来る誤差が消えることと、最後に必要な結論は、それぞれ
+\[
+ \W\sqrt{\max V_{a-1}}\le\sqrt{\W\max V_{a-1}},
+ \qquad
+ \W R_\ell\le\sqrt{\W\max V_\ell}.
+\]
+
+\subsection{リンクの相関}
+引き続き $p\ge\eta$ とする。重複時も含めて $Z=X-p$ とし、$r-1$ 個の自由座標で $B_{ij}=\E_{\mathbf a} Z_{i\mathbf a}Z_{j\mathbf a}$ と置く。対角は $p(1-p)$、各行平均の絶対値は $R_{r-1}+O_r(1/n)$ 以下である。共通リンクを引くと
+$w_{ij}=1-p-B_{ij}/p+O_{r,\eta}(1/n)$.
+相異なる指定二辺が同時に変化する手は $O_r(q+1)$ 通りである。両辺を消す場合と両辺を作る場合は順方向または逆方向に高々 $r^2$ 通りである。一方を消し他方を作る場合は補題~\ref{expand} の入力一組の数え上げを使う。従って固定個の異なる指示関数の積の公式で、正規化後の誤差は $O_r(1/n)$ となる。定数はパターンの大きさにも依存する。
+\paragraph{共次数の評価でまだ分からないこと。}
+リンクの大きさからだけでは、二つのリンクがどの程度重なっているかは決まらない。$B_{ij}$ は独立と仮定した予測からのずれを測る。$i\ne j$ のとき指示関数の積は順序付きの共通残余集合上で1となる。両頂点を含む辺を別に数えると、厳密に
+\begin{align*}
+ B_{ij}+p^2&=\frac{(r-1)!}{n^{r-1}}(q-Y_{ij}-h_{ij}),\\
+ w_{ij}&=1-p-B_{ij}/p-Y_{ij}/q .
+\end{align*}
+
+この小節では行列積の中間添字を平均で縮約する。非対角で二因子に式 \eqref{code} を適用すると
+\[
+ \calL B_{ij}=(KB+BK)_{ij}+2H_{ij}+O_r(1/n),\qquad
+ H_{ij}=\ip{Z_i}{(\sum_{b=2}^rK_b)Z_j}_{\mathbf a}.
+\]
+重複は平均で $O_r(1/n)$ の誤差を生む。$B,H$ はともに半正定値なので $\E_{ij}B_{ij}H_{ij}\ge0$ である。$V=\E_{ij}B_{ij}^2$ とすると、式 \eqref{poin} を行と列に適用して
+\[
+ \calL V\ge4c'_rV-O_r(R_{r-1}+1/n).
+\]
+を得る。定数である対角の寄与は $O_r(1/n)$ である。従って $\W V=o(1)$ となる。自由座標の重みを $1-p$ に置き換える誤差は $O_{r,\eta}(\E|B|+1/n)$ であり、重複を除く流入平均は $R_{r-1}$ 以下なので
+\[
+ H_{ij}=(r-1)(1-p)B_{ij}+O_{r,\eta}(\sqrt V+R_{r-1}+1/n).
+\]
+となる。$V_i=\E_j B_{ij}^2$ を考える。右作用は行内積で非負であり、左からの流入平均は $O(\sqrt V)$ で抑えられる。従って
+\[
+ \calL V_i\ge2s_iV_i-O_{r,\eta}(\sqrt V+R_{r-1}+1/n).
+\]
+補題~\ref{drift} をまず行に適用する。次に各流入を $\sqrt{\max_i V_i}$ で抑え、非対角成分の正負両方に適用すると
+\begin{equation}\label{weight}
+ \W\max_{i\ne j}|w_{ij}-(1-p)|=o(1).
+\end{equation}
+最後の適用で $\pm B_{ij}$ のドリフト係数は $s_i+s_j+2(r-1)(1-p)$ であり、上から有界かつ零から離れている。ここで行全体の評価が必要になる。例えば
+\[
+ \left|\E_l w_{il}B_{lj}\right|
+ \le(\E_l B_{lj}^2)^{1/2}=\sqrt{V_j}.
+\]
+
+各辺に自由点を含む固定単純パターン $G$ に対し、根を避けて自由点を単射で割り当て、辺指示の積を平均したものを $T_G$ とする。$\ell=r$ の式 \eqref{code} で流入に $R_{r-1}$ を使うと $\calL X_e$ は $r(1-p)(X_e-p)$ に等しく、誤差の絶対値の最大の $\W$ 平均は $o(1)$ である。積の公式から
+\[
+ \calL T_G=r(1-p)\sum_{e\in G}(T_G-pT_{G-e})+\text{誤差}
+\]
+を得る。誤差は上と同じ性質を持つ。辺数で帰納し、中心化した平均の両符号に補題~\ref{drift} を適用すると
+\begin{equation}\label{pattern}
+ \W\max_{\text{根}}|T_G-p^{|G|}|=o(1).
+\end{equation}
+不在条件は包除原理で展開できる。最大値の補題を使うのは平均後の指示関数だけである。
+例えば $r=3$ で $a,b$ を根とし、根を避けて相異なる $x,y$ を選ぶ。$axy$ が存在し $bxy$ が存在しないという検査の平均の予測値は $p-p^2$ である。根の最大値を取ってから重み付き期待値を計算しているため、交換に応じて根を選んでもよい。根だけからなる辺の検査には自由点の平均がなく、この議論の対象外である。
+
+\section{三席の置換と入力辺を共有する二手}
+ここで補題~\ref{expand} に戻る。符号が定まらない $M$ を考慮しても、正の項 $Z_0$ が十分残ることを三段階で示す。まず辺の有無を表す二つの行列を評価する。次に三席の軌道を二通りに数え、$Z_0$ の下界を得る。最後に第二の行列を使い、無視できる誤差を除けば $M$ が非負の平方和から $pZ_0$ を引いた形になることを示す。
+
+\subsection{局所的な計数から作用素ノルムへ}
+席 $a,b,c$ の頂点と残余集合を $(\alpha,P),(\beta,Q),(\gamma,W)$ と書く。ここから通常の行列積と作用素ノルムを使う。$|R|=r-2$ として
+\[
+ F_{bc}=(1-X_{Q+\gamma})(1-X_{W+\beta})-(1-p)^2,\qquad
+ G^R_{bc}=X_{R+\beta+\gamma}-p ,
+\]
+と定める。加号は頂点を付け加える操作を表し、重複のあるときは先の規約に従う。次を示す。
+\begin{equation}\label{trace}
+ E_*[(\norm F+\max_R\norm{G^R})/N]=o(1).
+\end{equation}
+$p\to0$ では $Q+\gamma$ が存在する席は各行で高々 $q\Delta$ 個である。$W+\beta$ も $\beta$ のリンクの $q$ 個の元とその補完を考えると高々 $q\Delta$ 個である。$R+\beta+\gamma$ も同様である。絶対行和と式 \eqref{sparse} を使えばよい。
+
+$p\ge\eta$ では両行列に $\norm U^4\le\operatorname{tr}U^4$ を適用する。四席をそれぞれ順序付き $r$ 点列に展開し、四つの入力辺の指示を掛けて $((r-1)!)^4$ で割る。$N^4$ で割った後、根との一致を含む点の重複は $O_{r,\eta}(1/n)$ の寄与であり、単射平均の係数は $(1+O_r(1/n))/p^4$ となる。四周期に沿う $F$ の八つの交差辺は、残余集合の出所と選択点の出所で区別できる。これは $r=2$ でも成立する。$G^R$ の四つの検査辺も相異なり、入力辺とも違う。中心化により式 \eqref{pattern} の独立密度の項は消える。最大値を取ってから四乗根を取れば式 \eqref{trace} が従う。
+より正確には、根が $h$ 個のとき、トレースの単射部分の係数は次の通りである。$(a)_b$ は下降階乗を表す。各席は順序付きの表示に $(r-1)!$ 回現れる。四周期では異なる検査辺を用いるので、独立な場合の期待値は中心化された四つの期待値の積になる。
+\[
+ \frac{(n-h)_{4r}}{((r-1)!)^4N^4}
+   =p^{-4}(1+O_r(1/n)),\qquad
+ \frac{(n-h)_r}{(r-1)!N}=p^{-1}(1+O_r(1/n)).
+\]
+
+\subsection{完全な軌道を二通りに数える}
+一席を共有する交差項のうち、三席の全六置換で単純性が保たれるものの和の期待値を $T_6$ とする。有効な $(a,b)$ に対し第三組が両入力辺と頂点素なら、必要十分な条件は次の四辺の不在である。
+$P+\gamma,Q+\gamma,W+\alpha,W+\beta$.
+実際、$P\ne Q$ で、両選択点は両残余集合を避ける。密な場合は第三辺の存在とこの四不在に式 \eqref{pattern} を使い、席への変換係数 $1/p$ で第三辺の存在因子を消す。根の交わり方は有限種類である。疎な場合は失敗席が高々 $4q\Delta+O_r(q)$ 個となる。従って完全な第三席の割合は $(1-p)^4$ に等しく、誤差の $E_*$ 絶対平均は $o(1)$ である。
+候補の九辺を表にまとめる。丸は現存辺、バツは最初の交換が有効なため不在と分かる辺、疑問符はこれから不在を確かめる辺を示す。$(a,c)$ も有効なら疑問符がさらに二つ消える。これが $T_6$ の二通りの計算で $1-p$ の指数が異なる理由である。
+\[
+\begin{array}{c|ccc}
+ &\alpha&\beta&\gamma\\\hline
+ P&\circ&\times&?\\
+ Q&\times&\circ&?\\
+ W&?&?&\circ
+\end{array}
+\]
+
+完全な軌道では、札を区別した六置換上の三互換が $K_{3,3}$ を作り、最小正固有値は3である。ラプラシアンを作用させた関数の二乗平均は勾配二乗和の平均の $3/2$ 倍以上となる。対角を引き、順序のない三席について足すと
+\[
+ T_6\ge NS[(1-p)^4-o(1)]/2 .
+\]
+実際、一つの互換で置換の偶奇が変わり、反対側の三置換すべてに移れる。局所ラプラシアン $L_3$ の固有値は $0,3,6$ となる。勾配二乗和の軌道平均を $S_3$ と置くと、局所交差項は
+\[
+ \|L_3 f\|^2-S_3\ge 3\langle f,L_3f\rangle-S_3
+ =\tfrac32 S_3-S_3=\tfrac12 S_3 .
+\]
+
+$(a,c)$ も有効なら確認するのは $Q+\gamma,W+\beta$ だけである。$u_a$ の二次形式に式 \eqref{trace} を使う。有効な $b$ ごとに例外の第三席は高々 $2r^2q$ 個、各列の例外数は高々 $N$ なので、例外行列のノルムは $O_r(\sqrt{qN})$ 以下となる。$\sum_a\norm{u_a}^2=2\sum_tg_t^2$ より
+\begin{equation}\label{seat}
+ T_6=(1-p)^2Z_0+o(NS),\qquad Z_0\ge NS[(1-p)^2-o(1)]/2.
+\end{equation}
+
+\subsection{共有組から来る交差項の符号}
+一組の異なる二席 $a,a'$ を除いた集合を $R$ とする。$(a,b),(a',c)$ が有効で第三組が先と同様に離れているとき、同時適用が失敗する条件は $R+\beta+\gamma$ の存在である。外側の二出力は単独時と同じで、新たな共有辺は $\beta$ を含むので元の第三辺とは違う。両組を共有する対は各共有組に半分ずつ配分し、例外に含める。先と同じ例外のノルム評価を用い、双線形誤差を $\norm{G^R}(\norm{u_a}^2+\norm{u_{a'}}^2)/2$ で抑える。各席の相手は $r-1$ 席なので
+\begin{equation}\label{shared}
+ M=p\mu\sum_{\text{組}}\Big(\sum_{a\ {\text{組内}}}z_a\Big)^2-pZ_0+o(NS).
+\end{equation}
+符号を活かすには、共有組 $B$ の異なる席の対をすべて足してから評価する。次の恒等式で差し引かれる対角は一回分だけである。各項を別々に抑えると $r-1$ 倍の損失になる。
+\[
+ \sum_{a\ne a'\in B} z_a z_{a'}
+ =\left(\sum_{a\in B}z_a\right)^2-\sum_{a\in B}z_a^2 .
+\]
+\begin{align*}
+ \|Lf\|^2&\ge(1-p)Z_0-o(NS)\\
+ &\ge \tfrac12 NS\big[(1-p)^3-o(1)\big].
+\end{align*}
+
+補題~\ref{expand} と式 \eqref{seat} から $\norm{Lf}^2\ge NS[(1-p)^3-o(1)]/2$ となる。最小正固有値に属する固有関数を代入すれば下界が得られる。
+
+\section{二点共次数と上界}
+無順序対に対し $\psi_{ij}=Y_{\{i,j\}}-(r-1)q/(n-1)$ とする。置換対称性から各成分の平均は零である。また $H_0=\mu\sum_{i<j}\psi_{ij}^2>0$ である。実際、連結性から有効手があり、選択点と両残余集合の対称差にある点との共次数が変化する。
+
+式 \eqref{code} の右辺の対作用素を $Q_w$ と書けば各配置で
+\[
+ \calL\psi=Q_w\psi,\qquad 0\preceq Q_w\preceq Q_1\preceq2I.
+\]
+最後の比較では対配列を対角零の対称行列に拡張し、対角への遷移を付け加える。そのエネルギーは二つの座標平均を引く射影の和に対応する。従って成分を足した Rayleigh 商は2以下となり、$E_\psi$ が使える。$p\to0$ の場合はこれで十分である。
+対のドリフトでは次数保存により厳密な相殺が起こる。各 $i$ を含む辺は、中心化前の共次数の第 $i$ 行の和に $r-1$ ずつ寄与する。従って $\sum_{j\ne i}\psi_{ij}=0$ であり、$Q_1$ の二つの流入和はいずれも $-\psi_{ij}$ に等しい。具体的には
+\[
+ (Q_1\psi)_{ij}
+ =\frac{2(n-2)\psi_{ij}-\sum_{l\ne i,j}(\psi_{lj}+\psi_{il})}{n}
+ =\frac{2(n-1)}n\psi_{ij}.
+\]
+
+$p\ge\eta$ のとき $\xi=\max_{i\ne j}|w_{ij}-(1-p)|$ とする。式 \eqref{weight} より $E_\psi\xi=o(1)$ である。二次形式の比較で $\norm{Q_w-(1-p)Q_1}\le2\xi$ を得る。$\psi$ の各行和は零なので $Q_1\psi=2(n-1)\psi/n$ となる。従って
+\[
+ H_0^{-1}\sum_{i<j}\norm{(\calL-2(1-p))\psi_{ij}}_{L^2(\mu)}^2
+ =O(E_\psi\xi^2+n^{-2})=o(1).
+\]
+すべての固有値が $2(1-p)$ から距離 $\alpha$ 以上離れていれば、上の残差比の分子は $\alpha^2H_0$ 以上になる。従って残差比が零に近づくとき近くに固有値がある。この段階では、さらに小さい正の固有値の存在は排除されていない。
+
+スペクトル分解から主張の固有値近似が得られる。一様性は $p$ が収束する部分列を取り、極限が零の場合と正の場合に分けることで従う。最後に半休止性とスペクトル定理により $t$ 歩後の全変動距離は $\sqrt{|\Omega|}\exp(-t\gap(P))/2$ 以下である。$|\Omega|\le\binom{\binom nr}k$ を使えば定理~\ref{th} が従う。
+\paragraph{緩和時間からサンプリングへ。}
+初期状態を $x$ とすると、$\pi$ に関する密度から1を引いた関数の二乗ノルムは $|\Omega|-1$ である。可逆性により密度も $P$ で進み、半休止性により固有値は非負となる。Cauchy--Schwarz の不等式と $1-z\le e^{-z}$ から、次の値を切り上げた手数で十分である。
+\[
+ \frac{\tfrac12\log|\Omega|+\log(1/\eps)}{\gap(P)},
+ \qquad \log|\Omega|\le k\log\!\left(\frac{e\binom nr}{k}\right).
+\]
+
+\paragraph{未解決問題。}
+中間密度での緩和時間は $n^r$ のオーダーである。固定精度で最悪初期状態からの混合時間は $n^r\log n$ のオーダーになるか。カットオフ現象はあるか。近似固有値が存在することだけでは、どちらの問いも解決できない。有限サイズで第二固有空間を決定する問題も残る。
+
+\appendix
+\input{constant}
+\input{degrees}
+\begin{thebibliography}{9}
+\bibitem{bochner} A.-S. Boudou, P. Caputo, P. Dai Pra and G. Posta.
+\href{https://arxiv.org/abs/math/0505533}{Spectral gap estimates for interacting particle systems via a Bochner-type identity}.
+\bibitem{clr} P. Caputo, T. M. Liggett and T. Richthammer.
+\href{https://arxiv.org/abs/0906.1238}{Proof of Aldous' spectral gap conjecture}.
+\bibitem{dyer} M. Dyer, C. Greenhill, P. Kleer, J. Ross and L. Stougie.
+\href{https://arxiv.org/abs/2006.12021}{Sampling hypergraphs with given degrees}.
+\bibitem{fqw} W. Fu, Q. Qin and G. Wang.
+\href{https://arxiv.org/abs/2606.22636}{Spectral gap for the binary fixed-margin swap chain}.
+\end{thebibliography}
+\end{document}

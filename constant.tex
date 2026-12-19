@@ -22,17 +22,37 @@ In the representation of degree $b$, put $Z=\mu\sum_a z_a^2$ and $C=Y_b-Z$. The 
  uC=B_b/4+o(MS).
 \end{equation}
 We seek $B_b\ge(2u^3-o(1))MS$.
+\paragraph{Where the missing factor comes from.}
+By itself the nonnegativity of $B_b$ would give only $Y_b\ge Z-o(MS)$. The target estimate supplies a second contribution of the same size. More precisely, writing $B_b/(MS)\ge2u^3-o(1)$ in \eqref{cross} gives
+\[
+ \frac{Y_b}{MS}=\frac Z{MS}+\frac C{MS}
+ \ge \frac{u^2}{2}+\frac{2u^3}{4u}-o(1)=u^2-o(1).
+\]
 
 \subsection{An auxiliary family of switches}
 Represent a move as $iP,jQ$ with the distinguished vertices $i,j$ outside both distinct residual sets. Order both sets, each of size $l=r-1$, obtaining $h=2l$ coordinates and $c=2(l!)^2$ representations per proposal. Fix a large integer $K>h$.
 
-Assign a vertex $v_a$ to each index $a\in[K]$, allowing multiplicity at most two. Choose an additional vertex $z$ and $l$-sets $W_a$ so that $\{i,j,z\}$, the set of assigned vertices and all $W_a$ are mutually disjoint, with $i,j,z$ distinct. Fix a background family $F$ containing none of $W_a z,W_a v_a$ (juxtaposition denotes union). An ordered list $\xi$ of $h$ distinct indices is admissible if its two halves specify sets $P,Q$ of size $l$ with $P\ne Q$ and $iP,jP,iQ,jQ$ all outside $F$. Form $x_\xi$ by adjoining $iP,jQ$ to $F$ together with $W_a z$ for used indices and $W_a v_a$ for unused indices. Restrict to data for which the degree is $b$ at every vertex. This condition is independent of the admissible list since each index contributes its assigned vertex once. The function $G(\xi)=g_t(x_\xi)$ changes sign when the halves are exchanged.
+Assign a vertex $v_a$ to each index $a\in[K]$, allowing multiplicity at most two. Choose an additional vertex $z$ and $l$-sets $W_a$ so that $\{i,j,z\}$, the set of assigned vertices and all $W_a$ are mutually disjoint, with $i,j,z$ distinct. Fix a background family $F$ containing none of $W_a z,W_a v_a$ (juxtaposition denotes union). An ordered list $\xi$ of $h$ distinct indices is admissible if its two halves specify sets $P,Q$ of size $l$ with $P\ne Q$ and $iP,jP,iQ,jQ$ all outside $F$. Form $x_\xi$ by adjoining $iP,jQ$ to $F$ together with $W_a z$ for used indices and $W_a v_a$ for unused indices. Restrict to data for which the degree is $b$ at every vertex.
+
+This condition is independent of the admissible list since each index contributes its assigned vertex once.
+
+The function $G(\xi)=g_t(x_\xi)$ changes sign when the halves are exchanged.
 
 Replace index $a$ in one coordinate by unused $w$, giving an admissible $\xi'$. Draw this directed transition when $v_w\ne v_a$ and $W_w v_a\notin F$. First switch that coordinate with $v_w$ in $W_w v_w$. This gives a complete square with $t$. Then perform
 \[
  (W_w v_a,W_a z)\longrightarrow(W_w z,W_a v_a).
 \]
 The second move has support disjoint from the updated $t$ and finishes at $x_{\xi'}$. The change of $G$ is thus the sum of a difference counted in $B_b$ and one counted in $H$.
+For example, if the changing coordinate lies in $P$, write $P=R v_a$. The table follows the three affected edges. The edge $jQ$ stays fixed along this path.
+
+The first move changes a residual vertex in the switch, and the second restores the prescribed auxiliary edges for the new list.
+\[
+ \begin{array}{c|ccc}
+ 0&iR v_a&W_w v_w&W_a z\\
+ 1&iR v_w&W_w v_a&W_a z\\
+ 2&iR v_w&W_w z&W_a v_a
+ \end{array}
+\]
 
 \subsection{Comparison on the finite auxiliary space}
 Call data good if every antisymmetric $G$ satisfies
@@ -43,16 +63,30 @@ Call data good if every antisymmetric $G$ satisfies
 Consider a distinguished admissible list $\xi_0$ with repetitions of assigned vertices allowed only among its indices. All other vertices assigned to indices are fresh and distinct. Fix arbitrarily the vacancy tests for $iR,jR$ involving only initial assigned vertices, subject to admissibility of $\xi_0$. For all other $l$-sets $R$ of assigned vertices, and for $W_w v_a$ with $v_a\ne v_w$, give each distinct tested edge independent vacancy probability $u$. We show that goodness holds with probability $1-o_K(1)$ uniformly over these initial choices.
 
 \paragraph{Single coordinates.}
-With all other coordinates fixed, every nonempty fiber has size $(u^2+o_K(1))K$ uniformly. Excluding boundedly many initial or used indices and equality of halves leaves independent tests of two vacancies. Conditional on the fiber, its directed adjacency matrix differs from the constant matrix of entries $u$ by $o_K(K)$ in operator norm and its in- and out-degrees differ from $u$ times the size by $o_K(K)$. Indeed with new indices as rows and old as columns, repeated columns have multiplicity at most two, and same-vertex exclusions remove at most two entries per row or column. After taking one copy of each column the remaining tests are independent. Hoeffding's inequality gives errors $O(K^{3/4})$ for degrees and for bilinear forms on a pair of unit vectors. For the latter the coefficient squares sum to at most one, so the tail is exponentially small in $K^{3/2}$. Use $1/4$-nets of size at most $9^K$ and restore duplicate columns at cost at most $\sqrt2$. These bounds allow a union bound over polynomially many fibers.
+With all other coordinates fixed, every nonempty fiber has size $(u^2+o_K(1))K$ uniformly. Excluding boundedly many initial or used indices and equality of halves leaves independent tests of two vacancies.
+
+Conditional on the fiber, its directed adjacency matrix differs from the constant matrix of entries $u$ by $o_K(K)$ in operator norm and its in- and out-degrees differ from $u$ times the size by $o_K(K)$. Indeed with new indices as rows and old as columns, repeated columns have multiplicity at most two, and same-vertex exclusions remove at most two entries per row or column.
+
+After taking one copy of each column the remaining tests are independent. Hoeffding's inequality gives errors $O(K^{3/4})$ for degrees and for bilinear forms on a pair of unit vectors. For the latter the coefficient squares sum to at most one, so the tail is exponentially small in $K^{3/2}$. Use $1/4$-nets of size at most $9^K$ and restore duplicate columns at cost at most $\sqrt2$. These bounds allow a union bound over polynomially many fibers.
 
 Let $E_a$ now denote averaging in coordinate $a$ and $D_a=I-E_a$. Subtract the mean on each fiber before expanding the directed energy. The degree and norm bounds give a lower bound $2K(u^3-o_K(1))\sum_a\norm{D_aG}^2$ in counting measure.
 
 \paragraph{Pairs of coordinates.}
-Fix the other coordinates. For coordinates in opposite halves the admissible pair matrix is a rectangle of individually allowed choices with at most a bounded number of exclusions per row and column from equal indices or equal sets. Its nonempty sides have size $\Theta(K)$. For two coordinates in one half, remove used indices and vertices repeating a fixed member of that half. On distinct vertex representatives the symmetric matrix has independent upper triangular entries of mean $u^2$ except for the diagonal, initial-only tests and equality with the opposite half. These exceptions cost bounded row sums. The preceding net estimate applies with squared coefficients summing to at most two by symmetry. Restoring the bounded multiplicities preserves the $o(K)$ norm error. All degrees are $u^2K+o(K)$ in this case. In both cases normalizing by inverse square roots of row and column degrees gives second singular value $o(1)$ by rank-one comparison.
+Fix the other coordinates. For coordinates in opposite halves the admissible pair matrix is a rectangle of individually allowed choices with at most a bounded number of exclusions per row and column from equal indices or equal sets. Its nonempty sides have size $\Theta(K)$. For two coordinates in one half, remove used indices and vertices repeating a fixed member of that half. On distinct vertex representatives the symmetric matrix has independent upper triangular entries of mean $u^2$ except for the diagonal, initial-only tests and equality with the opposite half. These exceptions cost bounded row sums.
+
+The preceding net estimate applies with squared coefficients summing to at most two by symmetry. Restoring the bounded multiplicities preserves the $o(K)$ norm error. All degrees are $u^2K+o(K)$ in this case. In both cases normalizing by inverse square roots of row and column degrees gives second singular value $o(1)$ by rank-one comparison.
 
 This singular value bounds the correlation of the two averaging ranges after removing constants on the two-coordinate fiber. Indeed their normalized indicator bases have this normalized matrix as cross Gram matrix. The combined Gram matrix gives $E_a+E_b\preceq(1+o(1))I$ on the complement of constants there. Thus $(D_a+D_b)^2\succeq(1-o(1))(D_a+D_b)$. Expand and sum over pairs to get $T^2\succeq(1-o_K(1))T$ for $T=\sum_aD_a$.
+For the summation step use $D_a^2=D_a$. Each single-coordinate projection occurs $h-1$ times, whereas each mixed product occurs once. With a common error $\gamma_K=o_K(1)$ the inequalities read
+\begin{align*}
+ T^2+(h-2)T&=\sum_{a<b}(D_a+D_b)^2
+ \succeq(1-\gamma_K)(h-1)T,\\
+ T^2&\succeq (1-(h-1)\gamma_K)T .
+\end{align*}
 
-Each admissible list and its half reversal lie in the same component for coordinate resampling. From both lists replace coordinates in order by the same list of fresh vertices. There are $\Omega(K)$ mutually disjoint candidate lists avoiding the starting and initial vertices. A changed half contains a fresh vertex, so the halves stay distinct. Each candidate requires at most $4h$ fresh vacancies, independent across candidates conditional on the starting tests. Failure is exponentially unlikely even after summing over all starts. Antisymmetric functions therefore sum to zero in every component and are orthogonal to $\ker T$. This proves \eqref{aux} with the stated probability.
+Each admissible list and its half reversal lie in the same component for coordinate resampling. From both lists replace coordinates in order by the same list of fresh vertices. There are $\Omega(K)$ mutually disjoint candidate lists avoiding the starting and initial vertices. A changed half contains a fresh vertex, so the halves stay distinct.
+
+Each candidate requires at most $4h$ fresh vacancies, independent across candidates conditional on the starting tests. Failure is exponentially unlikely even after summing over all starts. Antisymmetric functions therefore sum to zero in every component and are orthogonal to $\ker T$. This proves \eqref{aux} with the stated probability.
 
 \subsection{Counting the embeddings}
 Take $n\to\infty$ first with $K$ fixed. Sum over labeled data with unordered $W_a$ and divide by the number of realizations. Define
@@ -67,9 +101,16 @@ The sum of squared first differences over the good transitions is at most
 \[
  \frac{cR_K(K-h)}M\,[B_b+o_n(MS)] .
 \]
-Fix the represented move and its first auxiliary step. The shared seat determines the coordinate and there are $K-h$ new indices. The partner seat and edge fix $v_w,W_w$. This removes $n^{l+1}/l!$ choices and a presence factor $p$, leaving the vacancy factor for $W_w z$. The multiplier is $(K-h)l!/(pn^{l+1})=(1+O_r(1/n))(K-h)/M$. Drop goodness and extra transition tests for an upper bound. Use \eqref{pattern} on the other pairs and $W_w z$, including the first step's vertices as roots. Extra coincidences among free choices cost $O_K(1/n)$ relatively. For the error multiplied by $g_t(xs)^2$, reverse the first step on the square. The maximum rooted averaging error changes by $O_K(1/n)$ in one move, and there are $O_r(M)$ first steps per $t$. Bounding the squared difference by twice the endpoint squares proves the stated error.
+Fix the represented move and its first auxiliary step. The shared seat determines the coordinate and there are $K-h$ new indices. The partner seat and edge fix $v_w,W_w$. This removes $n^{l+1}/l!$ choices and a presence factor $p$, leaving the vacancy factor for $W_w z$. The multiplier is $(K-h)l!/(pn^{l+1})=(1+O_r(1/n))(K-h)/M$. Drop goodness and extra transition tests for an upper bound.
 
-The sum of squared second differences is $O_{K,r,\delta}(R_K n^{-2r}H)=o_n(R_KS)$. Fix the intermediate state, represented switch there and second move. The assignment of roles costs a bounded factor depending on $K,r$. The current used vertices are known and the second move fixes $W_w,W_a,v_a,z$. Relative to the current list this fixes the former vertex now unused, the extra vertex and two $l$-sets, losing $2+2l=2r$ free choices. The remaining choices determine the inverse first step and $F$. Here $H=O(NS)$ and $N=\Theta(n^r)$.
+Use \eqref{pattern} on the other pairs and $W_w z$, including the first step's vertices as roots. Extra coincidences among free choices cost $O_K(1/n)$ relatively.
+
+For the error multiplied by $g_t(xs)^2$, reverse the first step on the square. The maximum rooted averaging error changes by $O_K(1/n)$ in one move, and there are $O_r(M)$ first steps per $t$. Bounding the squared difference by twice the endpoint squares proves the stated error.
+
+The sum of squared second differences is $O_{K,r,\delta}(R_K n^{-2r}H)=o_n(R_KS)$. Fix the intermediate state, represented switch there and second move.
+
+The assignment of roles costs a bounded factor depending on $K,r$. The current used vertices are known and the second move fixes $W_w,W_a,v_a,z$. Relative to the current list this fixes the former vertex now unused, the extra vertex and two $l$-sets, losing $2+2l=2r$ free choices. The remaining choices determine the inverse first step and $F$. Here $H=O(NS)$ and $N=\Theta(n^r)$.
+The order of limits matters here. For each fixed $K$ the constants for the second step are allowed to depend on $K$. The extra factor $n^{-2r}$ from fixing its two edges outweighs the available energy $H/S=O(n^r)$. No uniform estimate for a growing choice of $K$ is used.
 
 Apply \eqref{aux} and $(a+b)^2\le(1+\tau)a^2+(1+1/\tau)b^2$ for $\tau>0$. Dividing by $cR_KS$ gives
 \[

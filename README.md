@@ -1,6 +1,10 @@
 # Rapid mixing of the switch chain for simple regular uniform hypergraphs
 
-[Read the working paper (PDF)](main.pdf) · [Main proof](main.tex) · [Interior densities](constant.tex) · [Almost regular degrees](degrees.tex)
+[English PDF](main.pdf) · [日本語版 PDF](ja/main.pdf) · [日本語版 LaTeX](ja/main.tex)
+
+[Main proof](main.tex) · [Interior densities](constant.tex) · [Almost regular degrees](degrees.tex)
+
+日本語版は本文・付録を含む全訳です。本文では、全次数にわたる急速混合とスペクトルギャップの上下界を扱います。付録Aの中間密度での先頭定数と付録Bのほぼ正則系への拡張は、本文とは別の証明案です。
 
 How quickly can two random edges exchange vertices and erase the memory of an initial hypergraph? The chain studied here preserves each labeled vertex degree and forbids duplicate edges at every step. It stays put with probability one half. Otherwise it proposes an unordered pair of distinct edges and one uniform vertex from each. A rejected proposal counts as a step.
 
@@ -26,10 +30,11 @@ This is a working paper. The main all-degree argument has received a separate in
 
 ## Reproduction
 
-Build the PDF with [Tectonic](https://tectonic-typesetting.github.io/). Run the finite checks with Python 3.9 or newer, using only the standard library.
+Build the PDF with [Tectonic](https://tectonic-typesetting.github.io/). The Japanese edition uses xeCJK and Harano Aji fonts from the TeX bundle. Run the finite checks with Python 3.9 or newer, using only the standard library.
 
 ~~~sh
 tectonic main.tex
+(cd ja && tectonic main.tex)
 python3 verify.py
 ~~~
 
