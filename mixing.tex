@@ -5,8 +5,8 @@
 \definecolor{sea}{HTML}{006B68}
 \usepackage[colorlinks=true,allcolors=sea,pdftitle={Rapid mixing of the switch chain for simple regular uniform hypergraphs}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}Random hypergraphs \quad / \quad The switch chain}
-\fancyhead[R]{\small\sffamily\color{sea}Working paper}
+\fancyhead[L]{\small Rapid mixing of the switch chain for regular uniform hypergraphs}
+\fancyhead[R]{\small A. Tukimiya}
 \fancyfoot[R]{\small\sffamily\thepage}
 \raggedbottom
 \setlength{\emergencystretch}{2em}
@@ -26,8 +26,9 @@
 \tikzset{person/.style={circle,draw=ink,fill=white,text=ink,line width=.8pt,inner sep=0pt,minimum size=17pt,font=\sffamily\bfseries\small},
 captext/.style={font=\sffamily\bfseries\small,text=ink},
 othergroup/.style={draw=amber,dash pattern=on 4pt off 2pt,fill=orange!13,fill opacity=.62,rounded corners=4pt,line width=1pt}}
-\hypersetup{pdfauthor={Ayu Tukimiya}}
+\hypersetup{pdfauthor={Ayu Tukimiya},pdfkeywords={uniform hypergraphs, switch chain, mixing time, spectral gap}}
 \begin{document}
+\thispagestyle{plain}
 \begin{center}
 {\sffamily\bfseries\LARGE\color{ink}Rapid mixing of the switch chain for\\[3pt] simple regular uniform hypergraphs\par}
 \medskip
@@ -157,7 +158,7 @@ For each fixed $r\ge2$ there is an $n_0(r)$ such that, for $n\ge n_0(r)$, every 
 \]
 Here $\log$ denotes the natural logarithm.
 \end{theorem}
-\noindent We proved this mixing time bound in Lean 4. See \href{https://github.com/satoof2/regular-hypergraph-mixing/blob/main/lean/RHM/Audit.lean}{\texttt{RHM.Audit.mixing\_and\_order}}.
+\noindent For a Lean~4 proof of Theorem~\ref{th}, see \href{https://github.com/satoof2/regular-hypergraph-mixing/blob/53e3d0d1423ad0f916b0621de1553a28e2de2c05/lean/RHM/Audit.lean\#L62}{\texttt{RHM.Audit.mixing\_and\_order}}.
 
 The first term inside the brackets is independent of the accuracy. The second describes the cost of increasing precision. Changing $\eps$ from $0.01$ to $0.001$ increases the logarithm in that term by $\log 10$. The theorem gives a sufficient time. The actual mixing time may be shorter.
 
@@ -170,7 +171,7 @@ Resolve the deviation from uniformity into eigenvectors. After $t$ steps the com
 
 This makes the size of the \textbf{spectral gap} $1-\lambda_2$ central to the proof. Part II bounds it using the rules for exchanging group members.
 
-\subsection{Related work and the question here}
+\subsection{Related work and scope of the result}
 \paragraph{Why keep attendance fixed?}
 People who attend more groups have more opportunities to meet repeatedly. Preserving attendance gives a comparison that accounts for this effect. Chodrow \cite{chodrow} uses such comparisons to study network structure. Nakajima et al.\ \cite{nakajima} study how the constraints imposed on a random network affect processes such as spreading. We consider equal attendance and equal group sizes.
 

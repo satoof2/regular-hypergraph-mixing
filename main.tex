@@ -5,8 +5,8 @@
 \definecolor{sea}{HTML}{006B68}
 \usepackage[colorlinks=true,allcolors=sea,pdftitle={Rapid mixing of the switch chain for simple regular uniform hypergraphs}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}Random hypergraphs \quad / \quad The switch chain}
-\fancyhead[R]{\small\sffamily\color{sea}Working paper}
+\fancyhead[L]{\small Rapid mixing of the switch chain for regular uniform hypergraphs}
+\fancyhead[R]{\small A. Tukimiya}
 \fancyfoot[R]{\small\sffamily\thepage}
 \raggedbottom
 \setlength{\emergencystretch}{2em}
@@ -21,11 +21,13 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\calL}{\mathcal L}
+\hypersetup{pdfauthor={Ayu Tukimiya},pdfkeywords={uniform hypergraphs, switch chain, mixing time, spectral gap}}
 \begin{document}
+\thispagestyle{plain}
 \begin{center}
 {\sffamily\bfseries\LARGE\color{ink}Rapid mixing of the switch chain for\\[3pt] simple regular uniform hypergraphs\par}
 \medskip
-{\sffamily\color{sea}All degrees, including the dense regime}
+{\large Ayu Tukimiya}
 \end{center}
 \begin{abstract}
 How many random exchanges does it take to forget an initial group assignment if every participant attends equally often and no two groups may coincide? We study the lazy switch chain on simple $d$-regular $r$-uniform hypergraphs, counting rejections as steps. For fixed $r$ and $D=\binom{n-1}{r-1}$, the spectral gap is $\Theta_r(\min(d,D-d)/(nd^2))$ uniformly over all nontrivial feasible degrees. This gives polynomial mixing from the worst initial state, even when almost every possible edge is present. We obtain the lower bound by estimating local patterns under a measure weighted by squared switch gradients. The number of edges shared by two vertices gives the upper bound.

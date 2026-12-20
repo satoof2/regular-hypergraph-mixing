@@ -6,8 +6,8 @@
 \definecolor{sea}{HTML}{006B68}
 \usepackage[colorlinks=true,allcolors=sea,pdftitle={単純正則一様ハイパーグラフの交換連鎖の急速混合}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}一様ハイパーグラフの交換連鎖}
-\fancyhead[R]{\small\sffamily\color{sea}研究草稿}
+\fancyhead[L]{\small 一様ハイパーグラフの交換連鎖の急速混合}
+\fancyhead[R]{\small A. Tukimiya}
 \fancyfoot[R]{\small\sffamily\thepage}
 \raggedbottom
 \setlength{\emergencystretch}{2em}
@@ -22,11 +22,13 @@
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\calL}{\mathcal L}
+\hypersetup{pdfauthor={Ayu Tukimiya},pdfkeywords={ハイパーグラフ、交換連鎖、混合時間、スペクトルギャップ}}
 \begin{document}
+\thispagestyle{plain}
 \begin{center}
 {\sffamily\bfseries\LARGE\color{ink}単純正則一様ハイパーグラフの\\[4pt]交換連鎖の急速混合\par}
 \medskip
-{\sffamily\color{sea}疎な場合から完全系の近くまでを含む全次数評価}
+{\large Ayu Tukimiya}
 \end{center}
 \begin{abstract}
 各人が同じ回数だけ参加する同人数の班を、二班から一人ずつ交換して無作為化する。どの時点でも同じ顔ぶれの班を二つ作れないとき、初期の班分けの影響は何歩で消えるか。単純な $d$ 正則 $r$ 一様ハイパーグラフ上で、休止と棄却も一歩に数える。$r$ を固定し、$D=\binom{n-1}{r-1}$ とすると、非自明な全実現空間でスペクトルギャップは一様に $\Theta_r(\min(d,D-d)/(nd^2))$ となる。従って最悪初期状態からも多項式時間で混合する。下界には交換勾配の二乗で重み付けした局所配置の評価を、上界には二頂点が共有する辺の数を用いる。
