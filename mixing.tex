@@ -1,0 +1,949 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153955}
+\definecolor{sea}{HTML}{006B68}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={Rapid mixing of the switch chain for simple regular uniform hypergraphs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Random hypergraphs \quad / \quad The switch chain}
+\fancyhead[R]{\small\sffamily\color{sea}Working paper}
+\fancyfoot[R]{\small\sffamily\thepage}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathcal E}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\calL}{\mathcal L}
+\usepackage{tikz}
+\definecolor{amber}{HTML}{A94713}
+\tikzset{person/.style={circle,draw=ink,fill=white,text=ink,line width=.8pt,inner sep=0pt,minimum size=17pt,font=\sffamily\bfseries\small},
+captext/.style={font=\sffamily\bfseries\small,text=ink},
+othergroup/.style={draw=amber,dash pattern=on 4pt off 2pt,fill=orange!13,fill opacity=.62,rounded corners=4pt,line width=1pt}}
+\hypersetup{pdfauthor={Ayu Tukimiya}}
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\LARGE\color{ink}Rapid mixing of the switch chain for\\[3pt] simple regular uniform hypergraphs\par}
+\medskip
+{\large Ayu Tukimiya}
+\end{center}
+\begin{abstract}
+We study the lazy switch chain for uniform sampling of simple $d$-regular $r$-uniform hypergraphs on $n$ labelled vertices. At each step the chain stays put with probability $1/2$ and otherwise proposes exchanging one vertex from each of two hyperedges. It rejects proposals that violate simplicity or uniformity. We prove that for each fixed $r\ge 2$ and all sufficiently large $n$, the chain mixes rapidly for every feasible degree $d$. We give an explicit upper bound on the worst-case total variation mixing time that is polynomial in $n$ and $\log(1/\varepsilon)$ for target error $\varepsilon$. The bound counts rejected proposals and holds even when $d$ approaches the maximum degree $\binom{n-1}{r-1}$.
+\end{abstract}
+\phantomsection\addcontentsline{toc}{part}{Part I. The problem and the main result}
+{\noindent\sffamily\large\bfseries\color{sea}Part I. The problem and the main result\par}
+\section{One group of three as a single edge}
+Give each student a number and draw a point, called a \textbf{vertex}, for each student. An ordinary graph uses a line to record a relationship between two people. How should we record the fact that students 1, 2 and 3 attended a single group?
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[ink!20] (0,-.68)--(0,1.86);
+\draw[ink!80,line width=1pt] (-3,1.33)--(-4,.28)--(-2,.28)--cycle;
+\draw[sea,fill=sea!10,line width=1pt] (3,.79) ellipse (1.87 and .99);
+\foreach \x in {-3,3}{
+\node[person] at (\x,1.33) {1};
+\node[person] at (\x-1,.28) {2};
+\node[person] at (\x+1,.28) {3};}
+\node[captext] at (-3,-.51) {Graph: three pairs};
+\node[captext,sea] at (3,-.51) {Hypergraph: one triple};
+\end{tikzpicture}
+\end{center}
+On the right, the entire enclosure is one \textbf{edge}. A \textbf{hypergraph} consists of a vertex set and a collection of edges, each a subset of the vertices. Edges may have different sizes. We abbreviate $\{1,2,3\}$ to $123$.
+\subsection{Uniform, regular and simple}
+Six students now attend four groups. Trace the solid and dashed outlines through student 2. They give the two groups $123$ and $124$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y in {0,1.36}
+ \draw[sea,fill=sea!10,rounded corners=13pt,line width=1pt] (0,\y-.46) rectangle (6.9,\y+.46);
+\draw[othergroup] (.37,1.99)--(4.27,1.99)--(4.27,.68)--(2.06,.68)--(2.06,-.63)--(.37,-.63)--cycle;
+\draw[othergroup] (4.6,1.99)--(6.53,1.99)--(6.53,-.63)--(2.39,-.63)--(2.39,.49)--(4.6,.49)--cycle;
+\foreach \x/\y/\n in {1.2/1.36/1,3.3/1.36/2,5.55/1.36/3,1.2/0/4,3.3/0/5,5.55/0/6}
+ \node[person] at (\x,\y) {\n};
+\draw[sea,line width=1.2pt] (7.55,1.46)--(8.55,1.46);
+\draw[amber,dashed,line width=1.2pt] (7.55,.18)--(8.55,.18);
+\node[captext,anchor=west,sea] at (8.7,1.46) {Solid outlines};
+\node[captext,anchor=west,amber] at (8.7,.18) {Dashed outlines};
+\node[anchor=west] at (8.7,1) {$123,\ 456$};
+\node[anchor=west] at (8.7,-.28) {$124,\ 356$};
+\end{tikzpicture}
+\end{center}
+\noindent\textbf{Uniform.} Every edge has the same size. Each group has three members, so the hypergraph is $3$-uniform.\par
+\noindent\textbf{Regular.} The number of groups a person attends is their \textbf{degree}. Everyone attends twice, so the hypergraph is $2$-regular.\par
+\noindent\textbf{Simple.} No group occurs twice. Different groups may share some of their members.
+\clearpage
+\paragraph{Counting attendance twice.}
+Let $n$ people each attend $d$ groups, with $m$ groups of size $r$. Count each attendance once by person and once by group.
+\[
+ \underbrace{6\times 2}_{nd}=12=\underbrace{4\times 3}_{mr},
+ \qquad m=\frac{nd}{r}.
+\]
+Students 1 and 2 met both times. How unusual is this? We would like to compare with a random assignment in which attendance and group size are fixed and every valid assignment is equally likely.
+\subsection{Changing an assignment one exchange at a time}
+Label the $n$ people by $[n]=\{1,\ldots,n\}$. A valid assignment is a \textbf{state}. Write $\Omega$ for all such states, ignoring the order of groups and of people within a group. Assume $r\ge2$ and $|\Omega|\ge2$. We can update a state without listing $\Omega$.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item With probability $1/2$ pause. Otherwise choose an unordered pair of distinct groups uniformly.
+\item Independently select one member from each chosen group, giving each member equal probability.
+\item Exchange them if neither belongs to the opposite group and the new groups are distinct and both absent before the exchange. Otherwise reject the proposal and stay put.
+\end{enumerate}
+Take $123$ and $456$ from the four groups on the previous page. The groups $124$ and $356$ stay in place.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\a/\b/\d/\e/\col in {1.75/1/3/4/6/sea,0/3/1/4/6/amber}{
+\foreach \i/\j/\c in {0/0/ink,6.15/0/\col}{
+\foreach \k in {0,1}
+\draw[rounded corners=10pt,draw=\c!60,fill=\c!4] (\i,\y-.34-.8*\k) rectangle ++(2.8,.68);}
+\foreach \x/\z/\v in {1.4/0/2,2.32/0/\b,1.4/-.8/5,2.32/-.8/6,7.55/0/2,8.47/0/\b,7.55/-.8/5,8.47/-.8/6}
+\node[person,minimum size=14pt] at (\x,\y+\z) {\v};
+\foreach \x/\z/\v in {.48/0/\a,.48/-.8/4,6.63/0/4,6.63/-.8/\a}
+\node[person,minimum size=14pt,fill=\col,draw=\col,text=white] at (\x,\y+\z) {\v};
+\draw[->,thick,\col] (3.15,\y-.4)--(5.8,\y-.4);
+\node[captext,\col] at (4.48,\y-.13) {$\a\leftrightarrow 4$};}
+\node[captext,anchor=west,sea] at (9.28,1.56) {Accept};
+\node[captext,anchor=west,amber] at (9.28,-.18) {Reject};
+\node[anchor=west,font=\small] at (9.28,1.08) {Both groups new};
+\node[anchor=west,font=\small] at (9.28,-.66) {Both already present};
+\end{tikzpicture}
+\end{center}
+Only the highlighted students trade places. Repeating this update gives the \textbf{switch chain}. Both a pause and a rejection count as one step.
+\subsection{Watching the probabilities even out}
+For this illustration only, let each person attend once. Start with $123$ and $456$. Choosing two of the other five students to join student 1 determines both groups, giving $\binom52=10$ states. Each column below identifies the group containing student 1. Bar height gives the probability of that state.
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=1cm]
+\foreach \t/\y/\a/\b in {0/3/1/0,1/1.5/.5/.05555556,5/0/.115607/.098266}{
+\node[captext,anchor=east] at (-.65,\y+.45) {$t=\t$};
+\draw[ink!45] (-.46,\y)--(9.46,\y);
+\fill[ink] (-.32,\y) rectangle ++(.64,\a);
+\foreach \x in {1,...,9}\fill[sea] (\x-.32,\y) rectangle ++(.64,\b);
+\draw[amber,dashed,thick] (-.46,\y+.1)--(9.46,\y+.1);
+\node[anchor=west,font=\scriptsize,amber] at (9.55,\y+.1) {10\%};}
+\foreach \v [count=\x from 0] in {123,124,125,126,134,135,136,145,146,156}
+\node[font=\scriptsize] at (\x,-.24) {\v};
+\end{tikzpicture}
+\end{center}
+The dashed line marks the \textbf{uniform distribution}, with probability $10\%$ per state. A uniform hypergraph has equal edge sizes. A uniform distribution gives equal probabilities to the states.
+\clearpage
+\section{What counts as random?}
+The uniform distribution $\pi$ assigns probability $1/|\Omega|$ to each assignment. Write $P(x,y)$ for the probability of moving from $x$ to $y$ in one step. The next step depends only on the present assignment, so the $(x,y)$ entry of the matrix $P^t$ gives the probability of being at $y$ after $t$ steps from $x$.
+
+\paragraph{Interpreting the error.}
+A yes-or-no question about an assignment specifies a set $B\subseteq\Omega$ of assignments for which the answer is yes. For example, do students 1 and 2 meet at least twice? We want the probability of a yes answer to be within $\eps$ of its uniform value for every question. The largest such discrepancy is the \textbf{total variation distance}.
+\[
+ d_x(t)=\max_{B\subseteq\Omega}\left|\sum_{y\in B}P^t(x,y)-\frac{|B|}{|\Omega|}\right|
+       =\frac12\sum_{y\in\Omega}|P^t(x,y)-\pi(y)|.
+\]
+For $\eps=0.01$, an event with probability $30\%$ under the uniform law has probability between $29\%$ and $31\%$ under the sampled law. The \textbf{mixing time} is the first time at which this guarantee holds for every starting point.
+\[
+ t_{\rm mix}(\eps)=\min\{t\in\mathbb Z_{\ge0}:\max_{x\in\Omega}d_x(t)\le\eps\}.
+\]
+\paragraph{Reading the ten bars.}
+In the example with two groups, the nine possible swaps lead to the nine other states. After one step the starting state has probability $1/2$ and each other state has probability $1/18$. Only the starting state is above $10\%$. Its excess is the total variation distance, $0.5-0.1=0.4$. After five steps its probability is about $11.56\%$, so the distance is about $0.0156$. These are exact dynamics up to rounding, calculated from the transition probabilities.
+
+\section{The main result and how to read it}
+Each person belongs to $D=\binom{n-1}{r-1}$ possible groups. Of these, $d$ are present and $D-d$ are missing. Write $q=\min(d,D-d)$ for the smaller count. For groups of three drawn from six people, $D=10$, so both $d=2$ and $d=8$ give $q=2$.
+
+\paragraph{In words.}
+For fixed group size $r$, the number of steps sufficient for every attendance level is bounded by a polynomial in $n$ and $\log(1/\eps)$. This is \textbf{rapid mixing}. The guarantee holds even if the initial assignment was chosen deliberately.
+\begin{theorem}\label{th}
+For each fixed $r\ge2$ there is an $n_0(r)$ such that, for $n\ge n_0(r)$, every degree $d$ with $|\Omega|\ge2$, and every $0<\eps\le1/2$, the following bound holds with $m=nd/r$.
+\[
+ t_{\rm mix}(\eps)\le 17\left(1-\frac1m\right)
+ \left[\frac{n^2d^2}{r}\log\frac{eD}{q}
+       +\frac{nd^2}{q}\log\frac1\eps\right].
+\]
+Here $\log$ denotes the natural logarithm.
+\end{theorem}
+\noindent We proved this mixing time bound in Lean 4. See \href{https://github.com/satoof2/regular-hypergraph-mixing/blob/main/lean/RHM/Audit.lean}{\texttt{RHM.Audit.mixing\_and\_order}}.
+
+The first term inside the brackets is independent of the accuracy. The second describes the cost of increasing precision. Changing $\eps$ from $0.01$ to $0.001$ increases the logarithm in that term by $\log 10$. The theorem gives a sufficient time. The actual mixing time may be shorter.
+
+\paragraph{When almost every group is present.}
+At $d=1$ the groups partition the participants into sets of size $r$. At $d=D-1$ the missing groups form just such a partition. In both cases the chain chooses two present groups. In the latter case most proposals would create duplicates. At accuracy $0.01$ the bounds are $O_r(n^2\log n)$ and $O_r(n^{2r}\log n)$, respectively.
+\subsection{What the second eigenvalue tells us}
+The transition matrix $P$ is real symmetric. The all-ones vector has eigenvalue 1, and the probability of pausing makes every eigenvalue nonnegative. List them as $1=\lambda_1\ge\lambda_2\ge\cdots\ge0$.
+
+Resolve the deviation from uniformity into eigenvectors. After $t$ steps the component in a direction with eigenvalue $\lambda$ is multiplied by $\lambda^t$. For example, $0.9^{100}$ is about $0.000027$, while $0.99^{100}$ is still about $0.37$. The slowest decay of a deviation is governed by $\lambda_2$.
+
+This makes the size of the \textbf{spectral gap} $1-\lambda_2$ central to the proof. Part II bounds it using the rules for exchanging group members.
+
+\subsection{Related work and the question here}
+\paragraph{Why keep attendance fixed?}
+People who attend more groups have more opportunities to meet repeatedly. Preserving attendance gives a comparison that accounts for this effect. Chodrow \cite{chodrow} uses such comparisons to study network structure. Nakajima et al.\ \cite{nakajima} study how the constraints imposed on a random network affect processes such as spreading. We consider equal attendance and equal group sizes.
+
+\paragraph{From pairs to larger groups.}
+For $r=2$, Cooper et al.\ \cite{cdg} established rapid mixing for regular graphs. For larger groups, make a matrix with one row per person and one column per group, recording membership by a one. An exchange preserves row and column sums. Those constraints alone allow identical columns. To use results on bipartite graphs and matrix swaps \cite{ty,fqw}, one must account for the loss of moves that create duplicate groups.
+
+\paragraph{When to stop.}
+Other updates redistribute the members of two groups \cite{chodrow} or the group memberships of two people \cite{curve}. Landry et al.\ \cite{landry} study statistical diagnostics for when to start sampling in a model allowing repeated groups. Dyer et al.\ \cite{dyer} generate a candidate and then check for duplicates. Their regular-case condition $\binom m2<\binom nr$ in Theorem 1.4 fails for large $n$ when a fixed positive fraction of all possible groups is present. Here we exchange one person from each of two groups and forbid duplicates throughout. Theorem 1 gives a sufficient number of steps for every starting assignment and every feasible attendance level.
+\clearpage
+\phantomsection\addcontentsline{toc}{part}{Part II. Proof of the main theorem}
+{\noindent\sffamily\large\bfseries\color{sea}Part II. Proof of the main theorem\par}
+\section{Reduction to a spectral gap bound}
+A proposal and its reverse have equal probability. Thus $P$ is symmetric and reversible for $\pi$. Writing $P=(I+Q)/2$ with $Q$ the update conditional on skipping the deliberate pause, the spectrum of $Q$ lies in $[-1,1]$. Write $\gap(P)=1-\lambda_2$.
+\bigskip\noindent{\sffamily\bfseries\color{ink}Notation in the main proof}\par\smallskip
+\noindent\begin{tabular}{@{}lp{0.78\linewidth}@{}}\toprule
+$n,r,d,D$ & Vertices, edge size, prescribed degree, maximum degree\\
+$m,k$ & Edge counts in the original and smaller families\\
+$q,N$ & Smaller degree and total number of seats on that side\\
+$P,A$ & Transition matrix and reciprocal proposal probability\\
+$L,\calL$ & Positive Laplacian $A(I-P)$ and its rescaling $L/N$\\
+$\pi,\mu$ & Uniform laws on families and labeled arrangements\\
+$E_*$ & Expectation weighted by squared switch differences\\
+$Y_I,C_\ell$ & Codegree of a vertex set and its normalized value\\
+\bottomrule\end{tabular}
+We analyze the smaller of the family and its complement. Set
+\[
+ N=nq,\qquad k=N/r,\qquad A=r^2m(m-1),\qquad p=(r-1)!\,q/n^{r-1}.
+\]
+We have $p\le q/D\le1/2$ and $p=q/D+O_r(n^{-1})$. Since $\binom nr/k=D/q$ and $A=(nd)^2(1-1/m)$, the bound in the theorem is
+\[
+ 17\,\frac A N\left[k\log\frac{e\binom nr}{k}+\log(1/\eps)\right].
+\]
+We will prove the following estimate uniformly over the degrees in Theorem~\ref{th}.
+\begin{equation}\label{gap}
+ \frac A N\gap(P)\ge \frac1{16}.
+\end{equation}
+
+\paragraph{From a point mass to total variation.}
+Write $H=|\Omega|$ and use the inner product $\langle u,v\rangle_\pi=H^{-1}\sum_yu(y)v(y)$. For a fixed starting state $x$, put $h_t(y)=H P^t(x,y)-1$. Its mean is zero. Symmetry gives $h_{t+1}=Ph_t$ when $h_t$ is written as a column. At time zero the entries are $H-1$ at $x$ and $-1$ elsewhere, whence
+\[
+ \|h_0\|_\pi^2=\frac{(H-1)^2+(H-1)}{H}=H-1.
+\]
+Let $v_1=1,v_2,\ldots,v_H$ be an orthonormal eigenbasis. The coefficient of $v_1$ vanishes. Writing $h_0=\sum_{j\ge2}c_jv_j$ gives
+\[
+ \|h_t\|_\pi^2=\sum_{j\ge2}c_j^2\lambda_j^{2t}
+ \le (1-\gap(P))^{2t}(H-1),\qquad
+ d_x(t)=\tfrac12\E_\pi|h_t|\le\tfrac12\|h_t\|_\pi .
+\]
+Here laziness matters because a negative eigenvalue close to $-1$ would invalidate the first inequality. The right side is independent of $x$.
+Using $1-z\le e^{-z}$ gives $d_x(t)\le\sqrt H\,e^{-t\gap(P)}/2$. Each state is specified by its smaller family of $k$ edges, so
+\[
+ \log|\Omega|\le\log\binom{\binom nr}{k}
+ \le k\log\frac{e\binom nr}{k}.
+\]
+
+In particular a sufficient integer time is
+\[
+ \left\lceil\frac{\tfrac12\log H+\log(1/\eps)}{\gap(P)}\right\rceil .
+\]
+The first counting inequality uses the injection into $k$-element subsets of the possible edges. Dropping the degree constraints can only increase their number. The second uses $k!\ge(k/e)^k$.
+Thus \eqref{gap} gives the bound in the theorem with 16 in place of 17, rounded up. The extra unit is absorbed since $A/N\ge r(m-1)\ge2$ and $\log(1/\eps)\ge\log 2$.
+\paragraph{Proof outline.}
+We use a finite Bochner argument in the spirit of \cite{bochner}. A bound $\norm{Lf}^2\ge c\ip f{Lf}$ for every function gives a gap of at least $c$ for a positive Laplacian $L$, by testing eigenfunctions. Commuting moves control the cost of weighting the sampling law by squared gradients. Under this weight we prove estimates for rooted patterns, then use them to control exchanges sharing an edge.
+\subsection{Why the measure must change}
+A function testing a small bottleneck can be almost constant on most states.
+Its differences are then concentrated on the few moves crossing the bottleneck.
+An exceptional set of stationary probability $o(1)$ could carry nearly all the squared differences.
+For this reason Section~\ref{sec:drift} changes measure \emph{before} counting the local patterns.
+There are two possibilities. Either disjoint exchanges change the gradients substantially, which already supplies the required energy, or the weighted measure has enough regularity for a drift estimate. Sections~\ref{sec:patterns} and~\ref{sec:seats} treat the latter case.
+\section{Connectivity and normalization}
+Before asking how long mixing takes we need to know whether switches connect all realizations. For general degree sequences Behrens et al.\ \cite[Proposition 3.2]{behrens} give examples where two-edge changes preserving simplicity do not suffice. For tripartite $3$-uniform families Hubai et al.\ \cite[Theorem 12]{hubai} prove connectivity when degrees in one part differ by at most one. Here we impose no partition, allow one exceptional vertex and also bound the diameter. In this proposition the prescribed vector is realizable and $m$ is its degree sum divided by $r$.
+
+\begin{prop}
+If deleting one entry of a prescribed degree vector leaves entries differing by at most one, the switch graph is connected. Its diameter is at most $r(r-1)\min(m,\binom nr-m)$.
+\end{prop}
+\begin{proof}
+Induct on $n$, with unique realizations for $r=1$, $n\le r$ or $m=0$. Split at the exceptional vertex $x$ into its link and the family avoiding $x$. On the remaining vertices distribute $(r-1)d_x$ as evenly as possible into a vector $a$, assigning the larger entries first in decreasing degree order with fixed tie breaking. Both $a$ and $b=(d_i)_{i\ne x}-a$ have width at most one.
+
+\paragraph{A common target for the two endpoints.}
+Write $\mathcal A=\{e\setminus\{x\}:x\in e\}$ and $\mathcal B=\{e:x\notin e\}$, taking $e$ in the current family. These have edge sizes $r-1$ and $r$. A switch internal to either child preserves its degree vector. Before invoking induction we must therefore give both endpoints the same two child degree vectors.
+\[
+ (r-1)d_x=(n-1)v+u,\quad 0\le u<n-1,\qquad
+ a_i=v+\mathbf1_{\{i\text{ in the first }u\}},\quad b_i=d_i-a_i .
+\]
+For $i$ preceding $j$, both $d_i-d_j$ and $a_i-a_j$ are zero or one. Hence $|b_i-b_j|\le1$. This explains the ordering. The existence of a realization with these target degrees will follow from the descent itself.
+
+
+\paragraph{One unit of excess.}
+Write $c$ for the current link degrees. If $c\ne a$, their equal totals give $c_i>a_i$ and $c_j<a_j$ for some $i,j$. Then $c_i-c_j\ge2+a_i-a_j\ge1$. Their degrees in $\mathcal B$ are $d_i-c_i$ and $d_j-c_j$. The degree difference in favor of $j$ is
+\[
+ (d_j-c_j)-(d_i-c_i)=b_j-b_i+(a_j-c_j)+(c_i-a_i)\ge1 .
+\]
+Thus we can find $U,V$ avoiding $i,j,x$ with $U+i$ present and $U+j$ absent in $\mathcal A$, and $V+j$ present and $V+i$ absent in $\mathcal B$. Indeed, edges containing both vertices cancel in the degree difference, as do residual sets admitting both completions. Restoring $x$, the switch is
+\[
+ (U+x+i,\ V+j)\longmapsto(U+x+j,\ V+i).
+\]
+The new edges cannot coincide since exactly one contains $x$. Only $c_i,c_j$ change, so $\sum_i(c_i-a_i)_+$ drops by one. Its initial value is at most $\sum_i c_i=(r-1)d_x$.
+Normalize both endpoints in at most $2(r-1)d_x$ switches altogether. The normalized children now have degree vectors $a,b$ at both endpoints, so induction applies separately to each. The total cost is at most
+\[
+ 2(r-1)d_x+(r-1)(r-2)d_x+r(r-1)(m-d_x)=r(r-1)m.
+\]
+
+The two child paths lift without interference. On the link path add $x$ to each input and output, and on the other path leave $x$ out. No output can coincide with an edge of the untouched child. Concatenate these paths with the first normalization and the reverse of the second. In the displayed cost the three terms pay for normalization, the link path and the path avoiding $x$, respectively.
+Complementation reverses the roles of inserted and deleted edges and preserves the width condition. Apply the same bound on the smaller side.
+\end{proof}
+
+\subsection{Lifting functions to labeled seats}
+From now on all degrees are equal. If $d>D/2$, identify a state with the family of its missing edges. A block is one edge of this smaller family. A seat is a position in a block. A token records both a vertex and a serial number, so tokens remain distinguishable even if they represent the same vertex.
+
+Use the degree-$q$ representation. Give each vertex $q$ distinct tokens and arrange them in $k$ numbered blocks of $r$ seats each. Average uniformly over simple arrangements, writing $\mu$ for this law. Each family has $k!(r!)^k(q!)^n$ preimages. All functions of families are pulled back to arrangements. A transposition $t$ of seats is active if it preserves simplicity and changes the family. Set $g_t(x)=f(x)-f(xt)$ for active moves and zero otherwise. Then
+\[
+ Lf=\sum_tg_t=A(I-P)f,\qquad S=\mu\sum_tg_t^2=2\ip f{Lf}.
+\]
+
+The three factors in the preimage count choose the block order, the order in each block and the bijection from the $q$ copies of each vertex to its occurrences. Thus the squared norm of a lifted function is unchanged. For a fixed transposition $t$ the map $x\mapsto xt$ permutes the active domain and reverses $g_t$. Changing variables there gives
+\[
+ 2\mu[f(x)g_t(x)]
+ =\mu[\mathbf1_{\{t\ {\rm active}\}}(f(x)-f(xt))g_t(x)]
+ =\mu[g_t^2].
+\]
+Summing in $t$ proves the second identity. Here and below a product involving $f(xt)$ is evaluated only where the indicated move is legal. If $S=0$, every gradient vanishes and $Lf=0$, so subsequent divisions by $S$ are confined to $S>0$.
+On complementing, choose the two inserted edges and exchange the arriving vertices back. This bijection includes proposal multiplicities. Connectivity is needed only on families.
+\subsection{Which clock is running?}
+Write $P_q$ for the same lazy chain on the smaller family. The holding probability is built into $A$. A specific unordered pair of edges and two specified seats have joint probability $1/(2\binom m2r^2)$. On complementing, each accepted proposal corresponds to exactly one proposal, even when several proposals produce the same neighboring family. Sum over those proposals to get
+\[
+ I-P=\frac{k(k-1)}{m(m-1)}(I-P_q),\qquad
+ L=r^2k(k-1)(I-P_q).
+\]
+
+For clarity let $c(x,y)$ count proposals taking $x$ to a distinct state $y$. If $x$ contains $U+i,V+j$ and the move inserts $U+j,V+i$, then the complement contains the latter pair. Exchanging $j,i$ there inserts the first pair. Applying the same rule a second time recovers the original proposal, including the chosen vertices. Consequently, under the identification by complements,
+\[
+ A P(x,y)=c(x,y)=r^2 k(k-1)P_q(x^c,y^c)\qquad(d>D/2).
+\]
+The diagonal of each generator is determined by its zero row sum. This also accounts for all rejections without matching rejected proposals individually.
+
+\paragraph{When a linear number of proposals barely moves the chain.}
+Let $r\ge3$, $r\mid n$ and $d=D-1$. The $k=n/r$ missing edges partition the vertices. A successful proposal can be recovered by reversing the exchange on its two inserted edges. Both were missing, so there are at most $r^2\binom{k}{2}$ successful proposals. For fixed $C>0$ a union bound gives
+\[
+ \Pr(\text{at least one move in }\lfloor Cm\rfloor\text{ steps})
+ \le \frac{Ck(k-1)}{2(m-1)}=O_r(n^{2-r}).
+\]
+An initially missing edge is absent with probability $1/D$ at stationarity. Testing this event gives total variation distance $1-o(1)$. Yet an exact sample is easy to generate here. Split a uniform permutation into blocks of size $r$ and take the complement of this partition. Each partition arises from $k!(r!)^k$ permutations.
+
+\section{A second moment identity and weighted drift}\label{sec:drift}
+Assume $S>0$. On the domain where $t$ is active let $L_t$ be the positive unit-rate Laplacian of active moves avoiding its two blocks and keeping $t$ active.
+\paragraph{Two averages for two purposes.}
+The first expression below is expectation after sampling a state and a move with weight $g_t^2$. The second measures how much this gradient changes when the two input blocks are kept fixed. In particular, $J$ measures a second difference of $f$.
+
+\[
+ E_*Y=\frac{\mu\sum_tg_t^2Y(x,t)}S,\qquad
+ J=\frac{\mu\sum_tg_t L_tg_t}{NS}.
+\]
+
+\paragraph{The scale of the desired estimate.}
+For a family eigenfunction with $Lf=\lambda f$, $\lambda>0$, we have $S=2\lambda\|f\|^2$. Thus $2\|Lf\|^2/(NS)=\lambda/N$. To prove \eqref{gap} it suffices to bound this ratio below by a positive constant at least $1/16$. We will work with arbitrary family functions. The same denominator $NS$ occurs in $J$ because
+\[
+ J=\frac1{2NS}\mu\sum_t\sum_{s:\,x\sim_{L_t}xs}
+              \big(g_t(x)-g_t(xs)\big)^2\ge0 .
+\]
+An undirected edge in this expression occurs at both endpoints. If $J$ is large, these second differences supply the bound. If it is small, the same expression will bound the error made by changing measure.
+At seat $a$ let $u_a(b)=g_{(a,b)}$, with zero diagonal, $z_a=\sum_bu_a(b)$ and $Z_0=\mu\sum_a z_a^2$. Let $M$ be the expected sum of $g_tg_s$ over ordered active pairs on disjoint seats sharing at least one block whose simultaneous application violates simplicity.
+\paragraph{Counting convention.}
+Every $t$ is an unordered seat pair, whereas $(t,s)$ in the square expansion is ordered. At each state the two orientations of the seat pair contribute once each to the sum over $a$. Consequently
+\[
+ \sum_a\|u_a\|_2^2=2\sum_tg_t^2,\qquad
+ \mu\sum_a\sum_{b\ne c}u_a(b)u_a(c)=Z_0-2S .
+\]
+
+\paragraph{Where the terms in the expansion come from.}
+Expand the square before averaging over configurations. For each fixed $a$, the sum over $b\ne c$ is $z_a^2-\sum_bu_a(b)^2$. A pair of different transpositions sharing a seat has a unique such $a$. This leaves the following partition of the ordered pairs.
+\[
+\begin{array}{ll}
+\text{same transposition}&S\\
+\text{exactly one common seat}&Z_0-2S\\
+\text{four seats, simple fourth corner}&\text{square average}\\
+\text{four seats, failed corner, disjoint input blocks}&\text{output collisions}\\
+\text{four seats, failed corner, common input block}&M
+\end{array}
+\]
+The last two rows concern disjoint seats. In the fourth row, disjointness of the input blocks refers to block indices. Their vertex sets may intersect.
+
+\begin{lemma}\label{expand}
+$\norm{Lf}^2\ge Z_0-S+M-O_r(q+1)S+NSJ/2$.
+\end{lemma}
+\begin{proof}
+Diagonal terms contribute $S$, and pairs sharing one seat give $Z_0-2S$. For disjoint seats with all four corners simple, average the product over the commuting square. Its mean is $(g_t(x)-g_t(xs))^2/4$. Include family-preserving transpositions with zero gradient here. The squares on disjoint blocks with both moves active contribute $NSJ/2$ by the Dirichlet form of $L_t$. All other complete squares have nonnegative total.
+To see the factor $1/4$, write $a,b,c,d$ for the four values at $x,xt,xs,xts$. The sum over the four possible origins is
+\begin{align*}
+ &(a-b)(a-c)+(b-a)(b-d)\\
+ &\quad +(c-d)(c-a)+(d-c)(d-b)=(a-b-c+d)^2 .
+\end{align*}
+
+For fixed $t,s$, the set on which all four corners are simple is invariant under either transposition. The uniform sum restricted to this set is therefore unchanged when the origin is moved to any corner. Restricting instead to origins where both gradients are nonzero could destroy invariance. This is why zero gradients were retained. For the $L_t$ sum, $s$ avoids the input blocks of $t$ and $t$ stays active at $xs$. Hence these terms form a subset of the complete squares, and all omitted squares contribute nonnegatively after averaging. We obtain
+\[
+ \frac14\mu\sum_t\sum_{s:\,x\sim_{L_t}xs}(g_t(x)-g_t(xs))^2
+ =\frac12\mu\sum_t g_tL_tg_t=\frac{NSJ}{2}.
+\]
+
+\paragraph{The failed fourth corner.}
+On disjoint input blocks the two switches leave each other's outputs unchanged. Each output is internally simple and absent from the original family. Thus only an equality between one output of $t$ and one of $s$ can cause failure.
+
+For disjoint blocks a failed square occurs exactly when the output pairs $O_t,O_s$ intersect. Counting intersections with multiplicity over all active moves gives the nonnegative sum $\sum_e(\sum_{t:e\in O_t}g_t)^2$.
+
+Let $D_{ts}$ be the indicator of the fourth row of the table on active moves, $C_{ts}=|O_t\cap O_s|$, and $B=C-D$. The entries of $B$ are nonnegative. If its row sums are at most $b_0$, then
+\[
+ \sum_{t,s}D_{ts}g_tg_s
+ \ge -\frac12\sum_{t,s}B_{ts}(g_t^2+g_s^2)
+ \ge -b_0\sum_tg_t^2 .
+\]
+For a fixed $t$, the excess consists of diagonal entries, a second common output, or moves touching an input block of $t$ and producing a specified output. These cases may overlap, which is harmless for an upper bound.
+
+The excess coefficient matrix has row sums at most $2+r^2+4rq$. The diagonal costs two, and identical output pairs admit at most $r^2$ reverse choices. With a specified input block and output edge, producing that edge in this block requires one of at most $q$ partner tokens. Producing it in the other block requires sending one of at most $r-1$ common vertices to a block containing the prescribed remaining set, with at most $q$ choices per vertex. Sum over two inputs and two outputs. Symmetry and $2|ab|\le a^2+b^2$ give the error claimed.
+\end{proof}
+
+Each move has at most $2(r-1)N$ partners in $M$. Thus $J>4r+4$ already suffices for the lower bound.
+
+Indeed each partner uses a different seat in one of the two blocks of $t$, followed by an arbitrary seat. By symmetry of the partner relation the same quadratic estimate gives $M\ge-2(r-1)NS$. Hence
+\[
+ \frac{2\|Lf\|^2}{NS}
+ \ge J-4(r-1)-O_r((q+1)/N).
+\]
+Since $q\ge1$, the error is $O_r(1/n)$. At the indicated threshold the first two terms already exceed eight.
+It remains to treat $J\le4r+4$. Throughout the rest of the proof write $\W=E_*$. The constants in the estimates are independent of $f$.
+
+\begin{lemma}[Weighted maximum]\label{drift}
+Let $Y_a$ be polynomially many uniformly bounded observables with maximum $R\ge0$. For each $a$ suppose the largest one-step change is $O(1/n)$ and the sum of absolute changes over moves is $O(N)$ pointwise. If
+\[
+ LY_a/N\ge bR-C(R-Y_a)-B,\qquad \W |B|=o(1),
+\]
+with $b$ bounded away from zero and $C$ bounded above, then $\W R=o(1)$.
+\end{lemma}
+\begin{proof}
+Set $\lambda=\sqrt n$, $W=\sum_a e^{\lambda Y_a}$. On the active domain of $t$, summing over undirected edges gives $\mu[g_t^2 L_tW/W]\le\ip{g_t}{L_tg_t}$ without renormalizing $\mu$. On an edge $xy$ the difference is $W_xW_y(g_t(x)/W_x-g_t(y)/W_y)^2$. Sum over $t$ and divide by $NS$ to obtain
+\[
+ E_*\frac{L_t W}{NW}\le J\le 4r+4.
+\]
+Restriction to $L_t$ deletes $O_r(N)$ moves per state. Indeed at most $rN$ moves remove a specified edge and at most $rnq$ create one by choosing its incoming vertex, a completing vertex and a partner token. Avoiding the input blocks and creation of the two outputs suffices.
+
+To see the count for creating a specified edge $e$, first choose its incoming vertex $i\in e$. The receiving block must contain $e-i$. Fixing any one vertex of this nonempty set leaves at most $q$ choices of block. To count both blocks together, allow $n$ choices for the departing vertex, which then determines the block by simplicity, and then allow $q$ donor tokens of $i$. This gives $rnq$. A move disjoint from both input blocks can disable $t$ only by creating one of its two outputs.
+
+We now compare the restricted drift of the exponential sum with the full drifts of the individual observables.
+For clarity, write $\theta_a=e^{\lambda Y_a}/W$ and let $\Delta_sY_a$ be the old value minus the new one. Since $\lambda\max_s|\Delta_sY_a|=O(n^{-1/2})$, the Taylor remainder is uniform. The estimates being combined are
+\begin{align*}
+ \frac{L_tW}{N\lambda W}
+ &=\sum_a\theta_a\frac{LY_a}{N}
+   +O\left(\frac{\lambda}{N}\max_a\sum_s|\Delta_sY_a|^2+\frac1n\right),\\
+ 0\le R-\sum_a\theta_aY_a
+ &\le-\lambda^{-1}\sum_a\theta_a\log\theta_a
+ \le\lambda^{-1}\log(\#a).
+\end{align*}
+
+Here is the error calculation. The contribution of a retained move for index $a$, before multiplication by $\theta_a/N$, is
+\[
+ \frac{1-e^{-\lambda\Delta_sY_a}}{\lambda}
+ =\Delta_sY_a+\rho_{sa},\qquad
+ |\rho_{sa}|\le\tfrac12\lambda e^{\lambda|\Delta_sY_a|}|\Delta_sY_a|^2 .
+\]
+The sum of squares is at most the maximum change times the sum of absolute changes. Restoring the missing linear terms costs $O_r(N)\,O(1/n)/N$. For the entropy estimate use $\log W=\lambda\sum_a\theta_aY_a-\sum_a\theta_a\log\theta_a$ and $\log W\ge\lambda R$. Multiplying the assumed drift by $\theta_a$ and summing now gives, with $m_Y$ indices,
+\[
+ b\W R\le \W |B|+\frac{J}{\lambda}
+ +\frac{\max(C,0)\log m_Y}{\lambda}
+ +O(\lambda/n+1/n).
+\]
+The polynomial bound on $m_Y$ enters only through its logarithm. Taking $\lambda=\sqrt n$ makes every term on the right vanish.
+
+\end{proof}
+
+A fixed pattern averaged over injective choices of its free vertices satisfies both change bounds if every edge has a free vertex. Each changed edge affects an $O(1/n)$ fraction of choices. For the absolute sum fix the injection first and count moves changing one of its edges. Bounded products and averages retain the bounds. The normalized product rule for two such observables has error $O(1/n)$ by the same squared-change estimate.
+We will use the following product rule repeatedly. The final term is small after division by $N$ if one factor has small maximum change and the other has bounded total change of order $N$. A single edge indicator can jump by one, so later we will count simultaneous changes separately.
+\[
+ L(UV)=U\,LV+V\,LU-\sum_{s\ {\rm active}}\Delta_sU\,\Delta_sV.
+\]
+
+\section{Codegrees and rooted patterns}\label{sec:patterns}
+Let $X$ be the edge indicator, zero on repeated vertices. Write $\E$ for uniform independent vertex averages. For distinct vertices $i,j$ let $h_{ij}$ count $(r-1)$-sets outside $i,j$ occurring with $i$ alone. Regularity gives $h_{ij}=h_{ji}$. Put $w_{ij}=h_{ij}/q$, $w_{ii}=0$, $s_i=\E_j w_{ij}$ and $Ku(i)=\E_jw_{ij}(u_i-u_j)$. For $\ell$ distinct vertices $I$ let $Y_I$ count edges containing them and put $C_\ell(I)=(r-\ell)!Y_I/n^{r-\ell}$, zero on repetitions. Thus $C_1=p$ and $C_r=X$. With $\calL=L/N$,
+\begin{equation}\label{code}
+ \calL C_\ell(I)=\sum_{i\in I}\frac1n\sum_{j\notin I}
+ w_{ij}\big(C_\ell(I)-C_\ell(I-i+j)\big).
+\end{equation}
+Indeed choose one exclusive residual set on each side. In the difference of the counts containing $I-i$, common links and edges containing both vertices cancel. The opposite residual set has $h_{ij}$ choices.
+For the detailed count, write $\mathcal D_i$ for the exclusive sets on side $i$ of this pair, and define $\mathcal D_j$ likewise. For $i\in I,j\notin I$ the exchange of $iA,jB$ changes the count by the following amount (old minus new). Exchanges with both vertices inside or both outside $I$ contribute zero.
+\begin{align*}
+ \sum_{A\in\mathcal D_i,B\in\mathcal D_j}
+ (\mathbf1_{I-i\subseteq A}-\mathbf1_{I-i\subseteq B})
+ &=h_{ij}(Y_I-Y_{I-i+j}),\\
+ \sum_{j\notin I-i}Y_{(I-i)+j}&=(r-\ell+1)Y_{I-i},\\
+ \E_j C_\ell((I-i)+j)&=C_{\ell-1}(I-i)\qquad(\ell\ge2).
+\end{align*}
+
+\paragraph{The three normalizations in the count.}
+In the first line, the two vertices $i,j$ are fixed. Each choice of $A,B$ specifies the two seats uniquely. Conversely an active exchange of $i,j$ must use exclusive sets, since otherwise one output would duplicate an existing edge. If $A=B$, the family would be unchanged, and exclusivity rules this out. The factor $h_{ij}$ is the number of choices on the opposite side. Thus, after summing in $i,j$, the passage to the normalized generator simply uses
+\[
+ \frac{h_{ij}}{N}=\frac1n\frac{h_{ij}}q=\frac{w_{ij}}n .
+\]
+In the second line, each edge through $I-i$ has exactly $r-\ell+1$ vertices left to choose. The last line now follows because
+\[
+ \frac1n\,\frac{(r-\ell)!}{n^{r-\ell}}(r-\ell+1)
+ =\frac{(r-\ell+1)!}{n^{r-\ell+1}} .
+\]
+This recursion is exact with independent sampling of the extra vertex, since a repetition contributes zero.
+
+\subsection{Uniform control of lower codegrees}
+The symmetric difference of full links divided by $2q$ defines a pseudometric $d'$. Off the diagonal $d'_{ij}=w_{ij}+Y_{ij}/q$, with row-average correction $(r-1)/n$. Replace the coordinates of a random $r$-tuple one by one by independent copies. Comparing the end indicators gives $2p(1-p)\le2rp\E_{ij}d'_{ij}$. By the triangle inequality each row mean is at least half the global mean. Thus $s_i\ge c_r>0$ for large $n$.
+In fact a single replacement, conditional on the old and new vertices $i,j$, changes the indicator with probability $2q d'_{ij}(r-1)!/n^{r-1}$. The factor $(r-1)!$ counts the orders of each residual set.
+
+The two endpoints are independent Bernoulli variables of mean $p$. A union bound over the $r$ replacements proves the comparison, giving
+\[
+ s_i=\E_j d'_{ij}-\frac{r-1}{n}
+ \ge \frac{1-p}{2r}-\frac{r-1}{n}.
+\]
+
+Here the full link at $i$ consists of the sets $e-i$ for edges through $i$. Its size is $q$. In comparing two such links, an edge containing both vertices produces two unmatched sets, one containing $j$ and the other containing $i$. This accounts for the extra $Y_{ij}/q$. Summing $Y_{ij}$ over $j\ne i$ counts $r-1$ partners on each of the $q$ edges. For the triangle step fix $i$ and average
+\[
+ \E_{j,l}d'_{jl}\le \E_{j,l}(d'_{ji}+d'_{il})=2\E_jd'_{ij}.
+\]
+In particular one can take $c_r=1/(8r)$ once $n$ is sufficiently large, even if $q=1$.
+
+If $p\ge\eta>0$, the correction is pointwise $O_{r,\eta}(1/n)$ and
+\begin{equation}\label{poin}
+ \ip u{Ku}\ge c'_r\Var u
+\end{equation}
+in the uniform vertex inner product. For $d'_{ij}\ge c_r/4$ compare directly. Otherwise a positive fraction of vertices $l$ have $d'_{il}\ge c_r/2$ and hence $d'_{jl}\ge c_r/4$. Average $(u_i-u_j)^2\le2[(u_i-u_l)^2+(u_l-u_j)^2]$ over these vertices and sum over pairs.
+
+\paragraph{A quantitative comparison.}
+Indeed $Y_{ij}\le\binom{n-2}{r-2}$ for $i\ne j$ and $q\ge\eta n^{r-1}/(r-1)!$. Take $n$ large enough that the correction is at most $c_r/8$. Put $\alpha=c_r/8$ and $D_{ij}=(u_i-u_j)^2$. A pair in the first case has $w_{ij}\ge\alpha$. In the second case write $B_i=\{l:d'_{il}\ge c_r/2\}$. Since $d'\le1$, its row mean is at most $c_r/2+|B_i|/n$, so $|B_i|/n\ge c_r/2$. Every $l\in B_i$ gives two weights at least $\alpha$. Thus for a pair in the second case
+\[
+ \frac{c_r}{2}D_{ij}
+ \le 2\E_l\mathbf1_{B_i}(l)(D_{il}+D_{jl})
+ \le \frac2\alpha\E_l(w_{il}D_{il}+w_{jl}D_{jl}).
+\]
+Average over $i,j$, dropping the case restrictions on nonnegative terms. This gives
+\[
+ 2\Var u=\E_{ij}D_{ij}
+ \le\left(\alpha^{-1}+\frac8{c_r\alpha}\right)\E_{ij}w_{ij}D_{ij},
+ \qquad \E_{ij}w_{ij}D_{ij}=2\ip u{Ku}.
+\]
+Only the threshold on $n$ uses $\eta$. The comparison constant in \eqref{poin} depends on $r$ alone.
+
+If $p\to0$, each incoming average in \eqref{code} is bounded by $C_{\ell-1}(I-i)$ and each outgoing coefficient is at least $s_i-O_r(1/n)$. Lemma~\ref{drift} successively for $\ell=2,\ldots,r-1$ yields
+\begin{equation}\label{sparse}
+ \W(\Delta/n)=o(1),\qquad \Delta=\max_{|I|=r-1}Y_I .
+\end{equation}
+For $r=2$ this follows from $C_1=p$.
+
+For the induction when $r>2$, let $M_\ell=\max_I C_\ell(I)$. Deleting the at most $\ell$ forbidden destinations in a row loses at most $\ell/n$. Since $0\le w\le1$, the incoming sum is bounded above by the full unweighted average. Consequently
+\[
+ \calL C_\ell(I)\ge
+ \tfrac12\ell c_r M_\ell
+ -\tfrac12\ell c_r(M_\ell-C_\ell(I))-\ell M_{\ell-1}.
+\]
+For $\ell<r$, $C_\ell(I)$ averages an edge indicator over $r-\ell$ independent free vertices. A changed edge has at most $(r-\ell)!$ orders of these vertices. The maximum change is therefore at most $4(r-\ell)!/n^{r-\ell}$. For the total change, fix the free tuple first and use the count of moves inserting or deleting a specified edge. This verifies both hypotheses of Lemma~\ref{drift}. Starting with $M_1=p$ gives $\W M_\ell=o(1)$ successively. At $\ell=r-1$ the factorial is one and $M_{r-1}=\Delta/n$.
+\paragraph{Why two inductions?}
+When $p$ is positive the same one-sided estimate cannot force a codegree close to its mean. First control the mean square over all tuples using the vertex inequality. Then freeze one additional vertex at a time. This second induction upgrades an average bound to a bound on the worst tuple, which may itself depend on the state.
+
+Now suppose $p\ge\eta$. Set $R_\ell=\max_I|C_\ell(I)-p|$ on distinct tuples. Starting from $R_1=0$, we show $\W R_\ell=o(1)$ up to $r-1$. Let $U=C_\ell-p$ on distinct tuples and zero elsewhere. Fix the first $a$ distinct roots and average $U^2$ over the remaining coordinates to get $V_a$. Each one-coordinate mean of $U$ is bounded in absolute value by $R_{\ell-1}+O_r(1/n)$. On distinct tuples $\calL U=\sum_iK_iU+O_r(1/n)$ with $K_i$ acting in coordinate $i$. On repetitions the multiplier $U$ vanishes. By \eqref{poin} and the square rule,
+\[
+ \calL V_0\ge2\ell c'_r V_0-O_r(R_{\ell-1}+1/n).
+\]
+
+To check the centering, keep the other $\ell-1$ coordinates $I'$ distinct. Averaging in the remaining coordinate gives
+\[
+ \E_j U(I',j)=C_{\ell-1}(I')-p\left(1-\frac{\ell-1}{n}\right).
+\]
+If $I'$ has a repetition the left side is zero. Hence each coordinate variance, averaged over the other coordinates, is at least $V_0-(R_{\ell-1}+(\ell-1)/n)^2$. The vertex operator acts on the tuple with the configuration fixed. For each coordinate $b$ we have
+\[
+ \E[U K_bU]\ge c'_r\left(V_0-\E[(\E_b U)^2]\right).
+\]
+The change from $U$ to $U^2$ introduces the factor two and subtracts $N^{-1}\sum_s(\Delta_s U)^2=O_r(1/n)$. The terms omitted by excluding repeated destinations in \eqref{code} have total size $O_r(1/n)$ as well. Summing over $b$ and using $R_{\ell-1}\le1$ proves the displayed drift.
+For $a\ge1$ free coordinates contribute nonnegatively to the main term. Cauchy--Schwarz bounds each fixed-coordinate inflow by the square root of the second moment with that root released. Thus
+\[
+ \calL V_a\ge2ac_r V_a-2a\sqrt{\max V_{a-1}}-O_r(1/n).
+\]
+
+In detail, let $I$ be the ordered list of $a$ roots and $y$ the remaining random coordinates. For a fixed position occupied by $i$ the incoming term is bounded by
+\[
+ \left|\E_{y,j}U(I,y)w_{ij}U(I-i+j,y)\right|
+ \le \sqrt{V_a(I)}\,\sqrt{V_{a-1}(I-i)}
+ \le \sqrt{\max V_{a-1}} .
+\]
+The second factor averages over both $j$ and $y$. This is exactly the operation of releasing one root. The outgoing term is $s_i V_a(I)$. In contrast a free position is already averaged, and its full contribution is a sum of nonnegative squared differences.
+Apply Lemma~\ref{drift} in order of $a$ and use Jensen's inequality. At $a=\ell$ this proves the induction step.
+To make the last implication explicit, use $V_a=V_a(x;i_1,\ldots,i_a)$ and interpret $\max V_0$ as $V_0$. At each step the error from the preceding step tends to zero by
+\[
+ \W\sqrt{\max V_{a-1}}\le\sqrt{\W\max V_{a-1}},
+ \qquad
+ \W R_\ell\le\sqrt{\W\max V_\ell}.
+\]
+
+\subsection{Correlations of links}
+Continue with $p\ge\eta$. Let $Z=X-p$ even on repetitions and $B_{ij}=\E_{\mathbf a} Z_{i\mathbf a}Z_{j\mathbf a}$ for $r-1$ free coordinates. Its diagonal is $p(1-p)$ and absolute values of row means are at most $R_{r-1}+O_r(1/n)$. Subtracting the common link gives
+$w_{ij}=1-p-B_{ij}/p+O_{r,\eta}(1/n)$.
+Two distinct specified edges change together in $O_r(q+1)$ moves. For two deletions or insertions use at most $r^2$ choices in the forward or reverse direction. For one of each use the fixed-block count of Lemma~\ref{expand}. Hence the normalized product rule for any fixed number of distinct indicators has error $O_r(1/n)$, with constants also depending on pattern size.
+\paragraph{What remains after the codegree estimates.}
+Even knowing the sizes of all links does not determine their intersections. Here $B_{ij}$ measures precisely the excess over the independent prediction. For $i\ne j$ the product of indicators is one on the ordered common residual sets. Separating the edges containing both vertices gives the exact identities
+\begin{align*}
+ B_{ij}+p^2&=\frac{(r-1)!}{n^{r-1}}(q-Y_{ij}-h_{ij}),\\
+ w_{ij}&=1-p-B_{ij}/p-Y_{ij}/q .
+\end{align*}
+
+\paragraph{Which means are small?}
+For fixed $i$ write $Z_i(\mathbf a)=Z_{i\mathbf a}$. We have $\E_{\mathbf a}X_{i\mathbf a}=p$ by counting the $(r-1)!$ orders of each incident edge. This proves the diagonal identity. For the row mean,
+\[
+ \E_j B_{ij}=\E_{\mathbf a}\left[ Z_i(\mathbf a)
+                 \big(\E_j X_{j\mathbf a}-p\big)\right].
+\]
+On distinct $\mathbf a$ the inner difference is bounded by $R_{r-1}$. Repetitions have probability at most $\binom{r-1}{2}/n$. This controls $|\E_j B_{ij}|$ and allows cancellation. We shall need a separate argument for $\E_j|B_{ij}|$.
+
+Use normalized matrix products in this subsection. Off the diagonal, \eqref{code} on the two factors gives
+\[
+ \calL B_{ij}=(KB+BK)_{ij}+2H_{ij}+O_r(1/n),\qquad
+ H_{ij}=\ip{Z_i}{(\sum_{b=2}^rK_b)Z_j}_{\mathbf a}.
+\]
+
+For example the first coordinate of the first factor contributes
+\[
+ \E_{\mathbf a,l} w_{il}
+   (Z_i(\mathbf a)-Z_l(\mathbf a)) Z_j(\mathbf a)
+ =s_iB_{ij}-\E_l w_{il}B_{lj}=(KB)_{ij}.
+\]
+For a free position $b$, the two factors depend on the same random coordinate. The two terms produced by the product rule are equal because $K_b$ is self-adjoint in that coordinate. Their sum explains the factor two in front of $H$. For distinct $i,j$ the two edges are different whenever the free tuple avoids repetitions and both roots. On the exceptional tuples the normalized drift of a single indicator is bounded by a constant, by the insertion and deletion counts. Their proportion is $O_r(1/n)$.
+Both $B,H$ are positive semidefinite, hence $\E_{ij}B_{ij}H_{ij}\ge0$. For $V=\E_{ij}B_{ij}^2$, \eqref{poin} on rows and columns gives
+\[
+ \calL V\ge4c'_rV-O_r(R_{r-1}+1/n).
+\]
+
+To justify the sign, put $K_*=\sum_{b=2}^r K_b$. For any real coefficients $v_i$, setting $U=\E_i v_i Z_i$ gives
+\[
+ \E_{ij}v_i B_{ij}v_j=\|U\|^2,\qquad
+ \E_{ij}v_i H_{ij}v_j=\ip U{K_*U}\ge0 .
+\]
+Diagonalize $B$. Its inner product with $H$ is a positive normalization of a sum of nonnegative eigenvalues times nonnegative quadratic forms of $H$. Moreover
+\[
+ \E_{ij}B_{ij}(KB)_{ij}
+ \ge c'_r\left(V-\E_j(\E_i B_{ij})^2\right).
+\]
+The right action gives the same estimate. With the factor two from squaring, these are the two contributions to $4c'_r V$. All expressions on the omitted diagonal are bounded and its fraction is $1/n$. Finally one move changes $B_{ij}$ by at most $8(r-1)!/n^{r-1}$, by fixing the changed edge in either factor. Summing absolute changes in the opposite order, with $\mathbf a$ fixed first, costs $O_r(N)$. These bounds pass to the squares and row averages.
+Applying Lemma~\ref{drift} with the single observable $V$ gives $\W V=o(1)$. This allows us to prove the following entrywise approximation.
+\[
+ H_{ij}=(r-1)(1-p)B_{ij}+O_{r,\eta}(\sqrt V+R_{r-1}+1/n).
+\]
+
+\paragraph{Replacing a weight inside the average.}
+Write $\mathbf a^{b\to l}$ for replacement of the $b$th free slot by $l$, keeping the first slot for the root. The corresponding summand of $H_{ij}$ is
+\[
+ \E_{\mathbf a,l} Z_i(\mathbf a) w_{a_b l}
+          \big[Z_j(\mathbf a)-Z_j(\mathbf a^{b\to l})\big].
+\]
+The pair $a_b,l$ is uniform and independent. Each factor outside the weight has absolute value at most one. Thus the replacement error at this slot is at most
+\[
+ \E_{u,l}|w_{ul}-(1-p)|\le
+ \eta^{-1}\E_{u,l}|B_{ul}|+O_{r,\eta}(1/n)
+ \le \eta^{-1}\sqrt V+O_{r,\eta}(1/n).
+\]
+With constant weight the first product gives $(1-p)B_{ij}$. In the second, averaging over $l$ leaves the centered codegree of the other $r-1$ vertices, including $j$. Its absolute value is bounded by $R_{r-1}$ except on a fraction $O_r(1/n)$ of tuples. This use of an average is essential because a uniform bound on the weights is still to be proved.
+For $V_i=\E_j B_{ij}^2$ the right action is nonnegative in the row inner product, and the left incoming average costs $O(\sqrt V)$. Consequently
+\[
+ \calL V_i\ge2s_iV_i-O_{r,\eta}(\sqrt V+R_{r-1}+1/n).
+\]
+
+In fact the potentially negative term for the fixed row is bounded using
+\[
+ \left|\E_{j,l}B_{ij} w_{il}B_{lj}\right|
+ \le \sqrt{\E_{j,l} B_{ij}^2}\sqrt{\E_{j,l}B_{lj}^2}
+ =\sqrt{V_i V}\le\sqrt V .
+\]
+We may drop the nonnegative leading part $4(r-1)(1-p)V_i$ coming from $2H$. In applying Lemma~\ref{drift}, a bound of the form $\calL Y_a\ge b_aY_a-B$ with $0<b_0\le b_a\le b_1$ always gives
+\[
+ b_aY_a=b_a R-b_a(R-Y_a)\ge b_0 R-b_1(R-Y_a).
+\]
+This covers both the row estimates and the signed observables, even when the coefficient depends on the configuration.
+Apply Lemma~\ref{drift} to the rows, then to both signs of the off-diagonal entries, bounding each incoming term by $\sqrt{\max_i V_i}$. We obtain
+\begin{equation}\label{weight}
+ \W\max_{i\ne j}|w_{ij}-(1-p)|=o(1).
+\end{equation}
+In the final application the drift coefficient of $\pm B_{ij}$ is $s_i+s_j+2(r-1)(1-p)$. It is bounded above and away from zero. This is where control of whole rows is needed. For example,
+\[
+ \left|\E_l w_{il}B_{lj}\right|
+ \le(\E_l B_{lj}^2)^{1/2}=\sqrt{V_j}.
+\]
+
+Let $V_{\max}=\max_i V_i$ and $B_*=\max_{i\ne j}|B_{ij}|$. The row step gives $\W V_{\max}=o(1)$. For each signed entry the error is bounded by a constant times
+\[
+ \sqrt{V_{\max}}+\sqrt V+R_{r-1}+1/n .
+\]
+Its weighted mean vanishes by Jensen's inequality. There are $2n(n-1)$ indices, so the lemma gives $\W B_*=o(1)$. The exact formula for $w$ bounds the maximum in \eqref{weight} by $B_*/\eta+O_{r,\eta}(1/n)$.
+
+\subsection{From one edge to a rooted pattern}
+Put $\xi=\max_{i\ne j}|w_{ij}-(1-p)|$. In \eqref{code} for a single edge $e$, replacing all weights by $1-p$ costs at most $r\xi$. For each $i\in e$ we have
+\[
+ \frac1n\sum_{j\notin e} X_{e-i+j}=C_{r-1}(e-i)-X_e/n ,
+\]
+since adding $i$ gives back the edge and all other forbidden additions repeat a vertex. The outgoing coefficient without the weight is $(n-r)/n$. Therefore
+\[
+ |\calL X_e-r(1-p)(X_e-p)|
+ \le r\big(\xi+R_{r-1}+(r-1)/n\big).
+\]
+
+For a fixed simple pattern $G$ in which each edge contains a free vertex, let $T_G$ average its indicator product over injections of free vertices avoiding the distinct roots. Equation~\eqref{code} for $\ell=r$ now gives $\calL X_e=r(1-p)(X_e-p)$ up to an error whose maximum has $\W$-mean absolute value $o(1)$, using $R_{r-1}$ for the inflow. The product rule yields
+\[
+ \calL T_G=r(1-p)\sum_{e\in G}(T_G-pT_{G-e})+\text{error}
+\]
+with the same error property. Induction on the edge count and Lemma~\ref{drift} on both signs of the centered averages give
+\begin{equation}\label{pattern}
+ \W\max_{\rm roots}|T_G-p^{|G|}|=o(1).
+\end{equation}
+
+Here are the details of the induction. Keep the free vertex set fixed after deleting an edge, including vertices that become isolated. Each injection then has the same denominator at every step. At a fixed injection, a move changing at most one of the $h=|G|$ indicators gives the exact first-order product formula. The error on the other moves is bounded by $h+1$ per move and there are $O_r(\binom h2(q+1))$ such moves. This bound is uniform in the injection and in the roots.
+
+For $D_G=T_G-p^h$ the constant terms cancel edge by edge. With $D_\varnothing=0$ the recursion becomes
+\[
+ \calL D_G=r(1-p)hD_G
+ -rp(1-p)\sum_{e\in G}D_{G-e}+\mathcal R_G,\quad
+ |\mathcal R_G|\le C_{r,h}(\xi+R_{r-1}+1/n).
+\]
+For both signs of $D_G$, the absolute contribution of the sum is bounded by the sum of the preceding root maxima times $rp(1-p)$. Its weighted mean tends to zero by induction. Each edge contains a free slot, so fixing a changed edge fixes at least one free choice up to at most $r$ possibilities. Thus averaging over injections restores the small one-step change needed in the lemma.
+Expand absent-edge conditions by inclusion-exclusion. Only averaged indicators are used in the maximum lemma.
+For example, if $a,b$ are roots and $r=3$, the test that $axy$ is present and $bxy$ absent averages over distinct $x,y$ avoiding the roots. Its prediction is $p-p^2$. The maximum over roots is taken inside the weighted expectation. We may therefore use the estimate even when a switch selects the roots. A test involving only roots would have no free averaging and is excluded.
+
+\section{Three seats and shared blocks}\label{sec:seats}
+We now return to Lemma~\ref{expand}. The aim is to retain enough of the positive term $Z_0$ after paying for the signed term $M$. The argument has three steps. First, control two matrices of occupancy tests. Second, count a three-seat orbit in two ways to bound $Z_0$ from below. Third, use the second matrix to express $M$ as a nonnegative square minus $pZ_0$, up to a negligible error.
+
+\subsection{From local counts to operator norms}
+Write the vertex and residual set at seats $a,b,c$ as $(\alpha,P),(\beta,Q),(\gamma,W)$. Use ordinary matrix norms on seats. For sets $R$ of size $r-2$ define
+\[
+ F_{bc}=(1-X_{Q+\gamma})(1-X_{W+\beta})-(1-p)^2,\qquad
+ G^R_{bc}=X_{R+\beta+\gamma}-p ,
+\]
+where addition appends vertices, with repetitions evaluated as before. We claim
+\begin{equation}\label{trace}
+ E_*[(\norm F+\max_R\norm{G^R})/N]=o(1).
+\end{equation}
+
+\paragraph{Why an operator norm is useful here.}
+The pattern bounds concern averages over vertices. The vectors to be tested against these matrices have entries $g_{(a,b)}(x)$, which can depend on the entire configuration $x$. In particular they may select the exceptional seats. The estimate needed for any nonnegative function $D(x)$ is
+\[
+ \mu\left[D(x)\sum_a\|u_a\|_2^2\right]
+ =2\mu\sum_tg_t(x)^2D(x)=2NS\,E_*[D/N].
+\]
+An error matrix of norm at most $D(x)$ therefore costs $o(NS)$ whenever $E_*[D/N]=o(1)$. This explains both the choice of measure and the factor $N$ in \eqref{trace}.
+For $p\to0$, each row has at most $q\Delta$ occurrences of $Q+\gamma$ and at most $q\Delta$ of $W+\beta$ by considering the $q$ members of the link of $\beta$ and their completions. The same bound holds for $R+\beta+\gamma$. Use absolute row sums and \eqref{sparse}.
+
+To spell out the reverse count, a seat with residual set $W$ is determined by its block and the one vertex removed from that block. If $W+\beta$ is present there are at most $q$ choices for $W$ and at most $\Delta$ completions to the actual block. For $Q+\gamma$ first choose one of at most $\Delta$ completing vertices and then one of its $q$ tokens. Each matrix is symmetric, so absolute row sums suffice. Using $1-(1-p)^2\le2p$ gives
+\[
+ \frac{\|F\|}{N}\le 2p+\frac{2\Delta}n,\qquad
+ \frac{\max_R\|G^R\|}{N}\le p+\frac{\Delta}n .
+\]
+This argument deteriorates at positive density, which is why we count cycles there.
+
+Now let $p\ge\eta$. We record two conversion factors. The first turns an injective average on $4r$ vertices into the contribution of four seats. The second will be used for one additional seat in the next subsection.
+With $h$ fixed roots and $(a)_b=a(a-1)\cdots(a-b+1)$, the identity $(r-1)!N=pn^r$ gives
+\[
+ \frac{(n-h)_{4r}}{((r-1)!)^4N^4}
+   =p^{-4}(1+O_r(1/n)),\qquad
+ \frac{(n-h)_r}{(r-1)!N}=p^{-1}(1+O_r(1/n)).
+\]
+
+\paragraph{Details of the cycle count.}
+For a real symmetric matrix $U$ on the seats,
+\[
+ \|U\|^4=\max_j|\lambda_j(U)|^4\le\sum_j\lambda_j(U)^4
+ =\sum_{b_1,b_2,b_3,b_4}\prod_{i=1}^4 U_{b_i b_{i+1}},
+ \qquad b_5=b_1 .
+\]
+Encode $b_i$ by its selected vertex $\beta_i$ followed by an ordering of its residual set $Q_i$. A tuple of distinct vertices encodes a seat exactly when its underlying set is an input edge. Simplicity determines the block uniquely. Thus each term has exactly $((r-1)!)^4$ encodings, even when a seat is visited twice. Conversely the four indicators $X_{Q_i+\beta_i}$ enforce precisely this encoding condition.
+
+Among all $4r$ coordinates, either two coincide or one equals one of the $h$ roots on at most
+\[
+ \left[\binom{4r}{2}+4rh\right]n^{4r-1}
+\]
+tuples. Each collision fixes a coordinate once the others are chosen. The product has absolute value at most one, and $((r-1)!)^4N^4=p^4 n^{4r}$. Hence even after taking the worst root set the normalized collision error is bounded by $[\binom{4r}{2}+4rh]/(np^4)$.
+
+On injective tuples the $F$ factor at a step has the expansion
+\[
+ (1-X)(1-Y)-(1-p)^2=[1-(1-p)^2]-X-Y+XY,
+\]
+where $X=X_{Q_i+\beta_{i+1}}$ and $Y=X_{Q_{i+1}+\beta_i}$. There are $4^4$ choices of monomials. Each tests a subset of twelve distinct edges, including the four inputs. A residual vertex identifies the block, and the selected vertex identifies its partner. This remains true for $r=2$ because the residual and selected positions are disjoint. For $G^R$ there are $2^4$ choices among eight edges. A test edge uses two consecutive selected vertices and the roots, whereas each input contains a residual vertex.
+
+Replacing the injective monomial averages by the predictions in \eqref{pattern} gives respectively
+\[
+ p^4\big[1-(1-p)^2-2p+p^2\big]^4=0,\qquad p^4(p-p)^4=0 .
+\]
+This computation uses formal products of densities. It requires no independence between the actual edge indicators. Let $\epsilon_F,\epsilon_G$ be the largest absolute prediction errors over the indicated monomials and roots at the current state. All coefficients have modulus at most one. Writing $C_h=\binom{4r}{2}+4rh$, we obtain
+\[
+ \frac{\|F\|^4}{N^4}\le\frac{256\epsilon_F+C_0/n}{p^4},\qquad
+ \frac{\max_R\|G^R\|^4}{N^4}\le\frac{16\epsilon_G+C_{r-2}/n}{p^4}.
+\]
+Both errors have vanishing $E_*$-mean by the finite pattern estimate. Jensen's inequality $E_*[U^{1/4}]\le(E_*U)^{1/4}$ for $U\ge0$ completes the norm estimate.
+
+\subsection{Two counts of a complete orbit}
+
+For an unordered triple $U$ of different seats, let $D_U$ be the event that all six permutations of their tokens give simple arrangements. With the indicator understood as zero when the three seats are not distinct, the same quantity can be written as
+\[
+ T_6=\mu\sum_a\sum_{b\ne c}\mathbf1_{D_{\{a,b,c\}}}u_a(b)u_a(c).
+\]
+There is no disjointness condition in $D_U$. This matters for the orbit argument because the set of complete arrangements must be invariant under all six permutations. We impose vertex disjointness only in estimating how many third seats work.
+For active $(a,b)$ and a third block vertex-disjoint from both input edges, completeness requires precisely the absence of
+$P+\gamma,Q+\gamma,W+\alpha,W+\beta$.
+Indeed $P\ne Q$ (otherwise the family would not change), and both selected vertices avoid both residual sets.
+
+The nine possible edges can be read off from the table. A dot marks an edge already present, a cross a vacancy known from the first switch, and a question mark a vacancy still to be checked. Once $(a,c)$ is active too, two question marks disappear. This is why the two computations of $T_6$ use different powers of $1-p$.
+\[
+\begin{array}{c|ccc}
+ &\alpha&\beta&\gamma\\\hline
+ P&\circ&\times&?\\
+ Q&\times&\circ&?\\
+ W&?&?&\circ
+\end{array}
+\]
+
+\paragraph{Counting the admissible third seats.}
+For an active pair $t=\{a,b\}$ write $C_t(x)$ for the number of $c$ giving a complete triple, and put $u=1-p$. The union of the first two edges has at most $2r$ vertices. Each belongs to $q$ blocks with $r$ seats, so at most $2r^2q$ seats violate the disjointness condition. Away from this exception the three selected vertices avoid all three residual sets. Those sets are pairwise different. Thus the nine cells give different candidate edges. Each cell occurs in some permutation, so all four unknown cells must be vacant, and their vacancy also suffices.
+
+In the sparse case each vacancy test can fail at at most $q\Delta$ seats by the two counts used for $F$. Thus
+\[
+ 0\le N-C_t\le 4q\Delta+2r^2q,\qquad
+ |C_t/N-u^4|\le4\Delta/n+2r^2/n+4p .
+\]
+For positive density fix the $h$ distinct vertices in the two input edges as roots. The third edge uses $r$ free vertices. With $X_0$ the third input indicator and $X_1,\ldots,X_4$ the four unknown indicators, the prediction for the injective average is
+\[
+ X_0\prod_{j=1}^4(1-X_j)
+ \quad\longrightarrow\quad
+ \sum_{D\subseteq\{1,2,3,4\}}(-1)^{|D|}p^{1+|D|}=pu^4 .
+\]
+All five edges have a free vertex. In particular $W+\alpha$ and $W+\beta$ contain the $r-1$ free residual positions. If $\delta$ bounds the sixteen monomial errors for all root types at the present state, conversion back to seats gives
+\[
+ |C_t/N-u^4|\le
+ \frac{2r^2}{n}+\frac{(n-h)_r}{(r-1)!N}\,16\delta
+ +\left|\frac{(n-h)_r}{n^r}-1\right|u^4 .
+\]
+The last term is at most $(rh+\binom r2)/n$ by a union bound. The middle coefficient before $16\delta$ is at most $1/\eta$. This proves the required absolute-mean estimate even when the pair $t$ is chosen by its squared gradient.
+
+On a complete orbit the three transpositions form $K_{3,3}$ on labeled tokens, with least positive Laplacian eigenvalue three. Its squared Laplacian form dominates $3/2$ times the sum of squared gradients. Subtracting the diagonal and summing over unordered triples gives
+\[
+ T_6\ge NS[(1-p)^4-o(1)]/2 .
+\]
+Indeed each transposition exchanges parity and all three opposite-parity permutations are accessible. The local Laplacian $L_3$ has eigenvalues $0,3,6$. If $S_3$ is the orbit mean of the squared-gradient sum, the local cross terms satisfy
+\[
+ \|L_3 f\|^2-S_3\ge 3\langle f,L_3f\rangle-S_3
+ =\tfrac32 S_3-S_3=\tfrac12 S_3 .
+\]
+
+\paragraph{From a single orbit to the full sum.}
+Order the six token permutations by parity. With $J_3$ the three-by-three all-ones matrix, the local Laplacian is
+\[
+ L_3=\begin{pmatrix}3I&-J_3\\-J_3&3I\end{pmatrix}.
+\]
+The constant vector has eigenvalue zero, the vector with opposite constants on the two parts has eigenvalue six, and vectors summing to zero separately on the two parts have eigenvalue three. This accounts for all six dimensions. The inequality follows from $\lambda^2\ge3\lambda$ on these three eigenvalues. Distinguishing tokens makes the orbit have six points even when some vertices agree. A transposition preserving the family has zero difference, so the local calculation applies to the lifted $f$.
+
+For a fixed triple the square of the sum contains six ordered cross terms. Each ordered pair of different transpositions in the triple has a unique common seat. Conversely two moves sharing a seat determine the triple. Thus the cross terms give $T_6$ exactly once. A diagonal term $g_t^2$ occurs once for each possible completing seat, giving
+\[
+ T_6\ge \frac12\mu\sum_tg_t^2 C_t
+ =\frac{NS}{2}E_*[C_t/N]
+ \ge \frac{NS}{2}\left(u^4-E_*|C_t/N-u^4|\right).
+\]
+There is no additional factor of two for the orientation of $t$, which is an unordered pair.
+
+\paragraph{Computing the same sum with one seat fixed.}
+Fix $a$ and let $C^a_{bc}$ be the completeness indicator, zero for repeated seats. On the support of $u_a(b)u_a(c)$ both exchanges are active. The second one already ensures that $P+\gamma$ and $W+\alpha$ are absent. With $\mathbf J$ the all-ones matrix on seats, define $D^a$ by the following equality on that support and set $D^a$ to zero elsewhere:
+\[
+ C^a_{bc}=u^2\mathbf J_{bc}+F_{bc}+D^a_{bc}.
+\]
+The error is the difference of two indicators, so $|D^a_{bc}|\le1$. In each row it is supported on at most $2r^2q$ exceptional seats. We do not need a comparable column estimate. For any vector $v$, Cauchy--Schwarz gives
+\[
+ \sum_b\left|\sum_cD^a_{bc}v_c\right|^2
+ \le 2r^2q\sum_{b,c}|D^a_{bc}|\,v_c^2
+ \le 2r^2qN\|v\|^2 .
+\]
+The constant matrix gives $u_a^\top\mathbf J u_a=z_a^2$. The norm estimate and the change of measure at the start of this section now yield
+\[
+ \frac{|T_6-u^2Z_0|}{NS}
+ \le 2E_*[\|F\|/N]+2r\sqrt{2/n}.
+\]
+
+By \eqref{trace} the error vanishes. Combining the two counts gives
+\begin{equation}\label{seat}
+ T_6=(1-p)^2Z_0+o(NS),\qquad Z_0\ge NS[(1-p)^2-o(1)]/2.
+\end{equation}
+
+In particular, writing $\alpha=E_*|C_t/N-u^4|$ and $\beta=|T_6-u^2Z_0|/(NS)$, the two estimates read
+\[
+ u^4-\alpha\le\frac{2T_6}{NS}\le u^2\frac{2Z_0}{NS}+2\beta,
+ \qquad
+ \frac{2Z_0}{NS}\ge u^2-4(\alpha+2\beta).
+\]
+Division by $u^2$ is uniform because $u\ge1/2$.
+
+\subsection{The signed contribution of a shared block}
+
+Write the shared input as $B=R+\alpha+\alpha'$ and the external inputs as $Q+\beta,W+\gamma$. Suppose that the latter of these is disjoint from the first two inputs. The simultaneous replacement gives
+\[
+ R+\beta+\gamma,\quad Q+\alpha,\quad W+\alpha'.
+\]
+The last two outputs are absent by activity. They differ because $W$ is nonempty and disjoint from $Q+\alpha$. Neither contains $\beta$, while the first output does. Also $\beta$ lies outside $B$, and $\gamma$ lies outside the first two inputs. Hence the first output has no repeated vertex and cannot equal any of the three removed edges. A duplicate can only arise from an unchanged edge equal to $R+\beta+\gamma$.
+
+For each ordered pair of moves counted by $M$, divide its coefficient equally among the common blocks. With one common block its share is one. With two, it is one half at each, and both occurrences are exceptional because $b,c$ belong to the same block. This convention counts the original ordered pair with total coefficient one.
+For each fixed $a,a'$ the indicator of the shared output is $p+G^R_{bc}$. Replacing it by $p$ gives $p z_a z_{a'}$ after summing in $b,c$. The exceptional cases and the centered part together give the error in
+\begin{equation}\label{shared}
+ M=p\mu\sum_{\rm blocks}\Big(\sum_{a\ {\rm in\ block}}z_a\Big)^2-pZ_0+o(NS).
+\end{equation}
+
+To verify the averaged error, let $D(x)=\max_R\|G^R\|+r\sqrt{2qN}$. For fixed $a,a'$ the difference from the constant matrix $p\mathbf J$ has bilinear contribution bounded by $D(x)\|u_a\|\,\|u_{a'}\|$. The second term in $D$ bounds the exceptional matrix by the row and column argument above. Summing in the indicated order gives
+\[
+ \mu\sum_B\sum_{\substack{a,a'\in B\\a\ne a'}}
+ D(x)\frac{\|u_a\|^2+\|u_{a'}\|^2}{2}
+ =2(r-1)NS\, E_*[D/N]=o(NS).
+\]
+For each $a$ there are $r-1$ occurrences in each position of the ordered pair. This multiplicity affects the error only.
+The useful sign comes from summing over \emph{all} distinct seats of the common block $B$ before estimating. The identity below loses just one copy of the diagonal. Bounding the terms separately would lose a factor $r-1$.
+\[
+ \sum_{a\ne a'\in B} z_a z_{a'}
+ =\left(\sum_{a\in B}z_a\right)^2-\sum_{a\in B}z_a^2 .
+\]
+
+In particular the block squares are nonnegative, so $M\ge-pZ_0-o(NS)$. In Lemma~\ref{expand} the two discarded costs have size $S+O_r(q+1)S=O_r(NS/n)$, since $N=nq$ and $q\ge1$. Dropping $NSJ/2\ge0$ leaves
+\begin{align*}
+ \|Lf\|^2&\ge(1-p)Z_0-o(NS)\\
+ &\ge \tfrac12 NS\big[(1-p)^3-o(1)\big].
+\end{align*}
+
+\subsection{Completion of the mixing bound}
+Combining Lemma~\ref{expand} with \eqref{seat} and \eqref{shared}, and recalling the large-$J$ case, gives
+\[
+ \norm{Lf}^2\ge \frac{NS}{2}\big[(1-p)^3-o(1)\big].
+\]
+We make the uniformity of the error precise.
+
+\paragraph{A single threshold for all degrees and functions.}
+For fixed $r$ and $\tau>0$ we claim that one can choose $n_0(r,\tau)$ such that every admissible choice with $n\ge n_0$ and $S>0$ satisfies
+\[
+ \frac{2\|Lf\|^2}{NS}\ge (1-p)^3-\tau .
+\]
+If this failed, choose for each $i$ a violating degree and function at some $n_i\ge i$. Both the degree and the function, hence also the law $E_*$, may change at every index. The large-$J$ estimate excludes $J>4r+4$ eventually. On the remaining sequence the change-of-measure bound is uniform since $J$ has the same upper bound at every index.
+
+Pass to a subsequence on which $p$ converges in $[0,1/2]$. If the limit is zero, \eqref{sparse} controls both the row sums and the failed third seats. If the limit is $p_0>0$, discard finitely many indices and use $\eta=p_0/2$ throughout the pattern estimates. In either case \eqref{seat} and \eqref{shared} hold along the subsequence with errors divided by $NS$ tending to zero. This contradicts a shortfall of at least $\tau$. This argument never requires an admissible degree for every integer vertex count.
+
+\paragraph{Returning to the proposal chain.}
+Choose a nonzero eigenfunction for $\lambda_2(P)$ orthogonal to the constants. Connectivity implies $S>0$, since otherwise it would be constant on every legal switch and hence on the entire family space. The proposal normalization gives
+\[
+ Lf=A\gap(P)f,\qquad
+ \frac{2\|Lf\|^2}{NS}
+ =\frac{2A^2\gap(P)^2\|f\|^2}{2NA\gap(P)\|f\|^2}
+ =\frac A N\gap(P).
+\]
+Take $\tau=1/16$. Since $p\le1/2$, the lower bound is at least $1/8-1/16=1/16$. The threshold is now a function of $r$ alone. The starting point and the accuracy enter only in the final passage to total variation.
+
+
+Consequently \eqref{gap} holds uniformly, and the reduction in Section~4 proves Theorem~\ref{th}.
+
+\paragraph{Remaining question.}
+At fixed interior density the bound for fixed accuracy is $O(n^{2r})$. Can one reduce the cost of passing from a spectral estimate to worst-start mixing?
+\begin{thebibliography}{99}
+\bibitem{chodrow} P. S. Chodrow (2020).
+\href{https://arxiv.org/abs/1902.09302}{Configuration models of random hypergraphs}.
+\bibitem{nakajima} K. Nakajima, K. Shudo and N. Masuda (2021).
+\href{https://arxiv.org/abs/2106.12162}{Randomizing hypergraphs preserving degree correlation and local clustering}.
+\bibitem{landry} N. Landry, Y. Luo and P. S. Chodrow (2026).
+\href{https://arxiv.org/abs/2612.22473}{Sampling from the hypergraph configuration model}. Preprint.
+\bibitem{cdg} C. Cooper, M. Dyer and C. Greenhill.
+Sampling regular graphs and a peer-to-peer network, with
+\href{https://arxiv.org/abs/1203.6111}{corrigendum}.
+\bibitem{ty} K. Tikhomirov and P. Youssef.
+\href{https://arxiv.org/abs/2007.02729}{Sharp Poincar\'e and log-Sobolev inequalities for the switch chain on regular bipartite graphs}.
+\bibitem{curve} Y. J. Kraakman and C. Stegehuis (2025).
+\href{https://doi.org/10.1093/comnet/cnaf007}{Hypercurveball algorithm for sampling hypergraphs with fixed degrees}.
+\bibitem{behrens} S. Behrens, C. Erbes, M. Ferrara, S. G. Hartke, B. Reiniger, H. Spinoza and C. Tomlinson (2013).
+\href{https://doi.org/10.37236/3414}{New results on degree sequences of uniform hypergraphs}.
+\bibitem{hubai} A. Hubai, T. R. Mezei, F. B\'eres, A. Bencz\'ur and I. Mikl\'os (2024).
+\href{https://doi.org/10.1371/journal.pone.0303155}{Constructing and sampling partite, 3-uniform hypergraphs with given degree sequence}.
+\bibitem{bochner} A.-S. Boudou, P. Caputo, P. Dai Pra and G. Posta.
+\href{https://arxiv.org/abs/math/0505533}{Spectral gap estimates for interacting particle systems via a Bochner-type identity}.
+\bibitem{dyer} M. Dyer, C. Greenhill, P. Kleer, J. Ross and L. Stougie.
+\href{https://arxiv.org/abs/2006.12021}{Sampling hypergraphs with given degrees}.
+\bibitem{fqw} W. Fu, Q. Qin and G. Wang.
+\href{https://arxiv.org/abs/2606.22636}{Spectral gap for the binary fixed-margin swap chain}.
+\end{thebibliography}
+\end{document}

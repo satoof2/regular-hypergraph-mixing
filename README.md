@@ -1,5 +1,22 @@
 # Rapid mixing of the switch chain for simple regular uniform hypergraphs
 
+**Rapid mixing only / 急速混合に絞った詳説版**
+
+[English PDF](mixing.pdf) · [English LaTeX](mixing.tex) · [日本語版 PDF](ja/mixing.pdf) · [日本語版 LaTeX](ja/mixing.tex)
+
+詳説版の定理1は、全次数に共通する最悪初期状態からの混合時間上界です。第I部（1〜4ページ）では6人の班分けを例に、ハイパーグラフと一様・正則・単純の意味、交換の採否、一様分布への近づき方を図解し、問題設定、混合時間の意味、主結果と関連研究を説明します。第II部（5ページ以降）では、スペクトルギャップ下界への帰着、交換の計数、重み付きドリフト、根付きパターン、三席の二重計数を順に詳しく証明します。完全版の第6節と付録は使いません。
+
+## Lean 4
+[Theorem 1 / 定理1の混合時間上界](lean/RHM/Audit.lean) · `RHM.Audit.mixing_and_order`
+
+```sh
+cd lean
+lake exe cache get
+lake build RHM.Audit
+```
+
+## Full version / 完全版
+
 [English PDF](main.pdf) · [日本語版 PDF](ja/main.pdf) · [日本語版 LaTeX](ja/main.tex)
 
 大学1年生向けの図解「6人の班分けでわかるハイパーグラフと交換連鎖」　[配布用 PDF](ja/guide.pdf) · [操作できる HTML](ja/guide.html)（保存してブラウザで開く）
