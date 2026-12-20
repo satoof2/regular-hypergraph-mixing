@@ -28,7 +28,7 @@
 {\sffamily\color{sea}All degrees, including the dense regime}
 \end{center}
 \begin{abstract}
-We study a lazy chain that exchanges two incidences while preserving simplicity at every step. For fixed uniformity $r$ we obtain a spectral gap of order $\min(d,D-d)/(nd^2)$, uniformly in the regular degree $d$, where $D=\binom{n-1}{r-1}$. This gives polynomial mixing from the worst starting state. The proof estimates local patterns under a measure weighted by squared switch gradients. Pair codegrees give an upper bound and an approximate eigenvalue. Two supplementary arguments address the leading constant at interior densities and prescribed degrees differing by at most one.
+How many random exchanges does it take to forget an initial group assignment if every participant attends equally often and no two groups may coincide? We study the lazy switch chain on simple $d$-regular $r$-uniform hypergraphs, counting rejections as steps. For fixed $r$ and $D=\binom{n-1}{r-1}$, the spectral gap is $\Theta_r(\min(d,D-d)/(nd^2))$ uniformly over all nontrivial feasible degrees. This gives polynomial mixing from the worst initial state, even when almost every possible edge is present. We obtain the lower bound by estimating local patterns under a measure weighted by squared switch gradients. The number of edges shared by two vertices gives the upper bound.
 \end{abstract}
 \setcounter{tocdepth}{1}
 \tableofcontents
@@ -45,6 +45,9 @@ $Y_I,C_\ell$ & Codegree of a vertex set and its normalized value\\
 \bottomrule\end{tabular}
 \clearpage
 \section{The chain and its relaxation time}
+How surprising is it to see the same two people together repeatedly? Suppose each of $n$ people attends $d$ groups of size $r$, with no repeated group. Under a uniform assignment each person has $d(r-1)$ fellow participants counted with multiplicity, so by symmetry a given pair meets $d(r-1)/(n-1)$ times on average. The probability that the most frequent pair meets at least as often as observed is harder to compute. To estimate it by randomizing the observed assignment, how long should we run the chain? The pair count itself will reappear in Section~6 as a witness to slow relaxation.
+\paragraph{States and transitions.}
+
 Let $\Omega$ consist of the families of $m=nd/r$ distinct $r$-subsets of $[n]$ in which each vertex occurs $d$ times. Intersections of distinct edges are unrestricted. Assume $r\ge2$ is fixed and $|\Omega|\ge2$. With probability $1/2$ stay put. Otherwise select an unordered pair of distinct edges uniformly, and independently select a uniform vertex from each. Exchange the selected vertices if each lies outside the opposite edge and the two resulting edges are distinct and both previously absent. Count a rejection as a step. Each proposal has a unique reverse, so the kernel $P$ is reversible for uniform measure $\pi$.
 \paragraph{A proposal with two possible outcomes.}
 For $r=3$, exchanging $1$ and $4$ between $123$ and $456$ produces $234$ and $156$.
@@ -86,7 +89,23 @@ $\delta D\le d\le(1-\delta)D$ & $\Theta_\delta(D)$ & $\Theta_{r,\delta}(n^r)$\\
 $d=D-1$ & $1$ & $\Theta_r(n^{2r-1})$\\\bottomrule
 \end{tabular}\end{center}
 
-\paragraph{Context.}
+\paragraph{When a linear number of proposals barely moves the chain.}
+Let $r\ge3$, $r\mid n$ and $d=D-1$. The $k=n/r$ missing edges partition the vertices. A successful proposal can be recovered by reversing the exchange on its two inserted edges. Both were missing, so there are at most $r^2\binom{k}{2}$ successful proposals. For fixed $C>0$ a union bound gives
+\[
+ \Pr(\text{at least one move in }\lfloor Cm\rfloor\text{ steps})
+ \le \frac{Ck(k-1)}{2(m-1)}=O_r(n^{2-r}).
+\]
+An initially missing edge is absent with probability $1/D$ at stationarity. Testing this event gives total variation distance $1-o(1)$. Yet an exact sample is easy to generate here. Split a uniform permutation into blocks of size $r$ and take the complement of this partition. Each partition arises from $k!(r!)^k$ permutations.
+
+\subsection{Related work and applications}
+\paragraph{Uses of random assignments.}
+Random regular uniform hypergraphs arise in the study of Hamilton cycles \cite{dudek} and of chromatic and independence numbers \cite{bennett}. In network analysis, Chodrow \cite{chodrow} uses null models preserving degrees and edge sizes to study clustering and degree assortativity. Nakajima, Shudo and Masuda \cite{nakajima} vary the structural constraints to study spreading and evolutionary games. Such data often have unequal degrees or group sizes, beyond the regular uniform setting of Theorem~\ref{th}.
+
+\paragraph{Updates and stopping criteria.}
+Chodrow \cite{chodrow} redistributes the contents of two edges. Hypercurveball \cite{curve} redistributes incidences at two vertices. Landry, Luo and Chodrow \cite{landry} develop statistical diagnostics for burn-in and sample spacing in a configuration model allowing repeated edges. We bound the time to approach uniformity from any initial state for a one-vertex exchange that enforces simplicity at every step. As the example above shows, even the choice of which side of a complementary pair to update can matter greatly.
+
+\paragraph{Graphs and incidence matrices.}
+Polynomial mixing for regular graphs goes back to Cooper, Dyer and Greenhill \cite{cdg}. Tikhomirov and Youssef \cite{ty} proved a sharp Poincar\'e inequality for regular bipartite graphs in a range of degrees.
 In the incidence matrix, simplicity requires distinct columns. A fixed-margin swap chain such as that studied by Fu, Qin and Wang \cite{fqw} can visit matrices with repeated columns. Restriction deletes transitions, so a lower bound there does not transfer directly. Dyer et al.\ \cite{dyer} sample using a bipartite realization followed by rejection. Their regular-case sufficient condition in Theorem 1.4 involves $\binom m2<\binom nr$, which fails at fixed interior density even on the smaller side. Here simplicity is imposed throughout the trajectory.
 
 \paragraph{Proof outline.}
@@ -98,6 +117,8 @@ An exceptional set of stationary probability $o(1)$ could carry nearly all the s
 For this reason Section 3 changes measure \emph{before} counting the local patterns.
 There are two possibilities. Either disjoint exchanges change the gradients substantially, which already supplies the required energy, or the weighted measure has enough regularity for a drift estimate. Sections 4 and 5 treat the latter case. Section 6 uses the same drift estimate with a different weight to get a matching order of magnitude from above.
 \section{Connectivity and normalization}
+Before asking how long mixing takes we need to know whether switches connect all realizations. For general degree sequences Behrens et al.\ \cite[Proposition 3.2]{behrens} give examples where two-edge changes preserving simplicity do not suffice. For tripartite $3$-uniform families Hubai et al.\ \cite[Theorem 12]{hubai} prove connectivity when degrees in one part differ by at most one. Here we impose no partition, allow one exceptional vertex and also bound the diameter.
+
 \begin{prop}
 If deleting one entry of a prescribed degree vector leaves entries differing by at most one, the switch graph is connected. Its diameter is at most $r(r-1)\min(m,\binom nr-m)$.
 \end{prop}
@@ -413,7 +434,28 @@ At interior densities the relaxation scale is $n^r$. Does worst-start mixing at 
 \appendix
 \input{constant}
 \input{degrees}
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{chodrow} P. S. Chodrow (2020).
+\href{https://arxiv.org/abs/1902.09302}{Configuration models of random hypergraphs}.
+\bibitem{nakajima} K. Nakajima, K. Shudo and N. Masuda (2021).
+\href{https://arxiv.org/abs/2106.12162}{Randomizing hypergraphs preserving degree correlation and local clustering}.
+\bibitem{landry} N. Landry, Y. Luo and P. S. Chodrow (2026).
+\href{https://arxiv.org/abs/2612.22473}{Sampling from the hypergraph configuration model}. Preprint.
+\bibitem{dudek} A. Dudek, A. Frieze, A. Ruci\'nski and M. \v{S}ileikis.
+\href{https://arxiv.org/abs/1304.1426}{Loose Hamilton cycles in regular hypergraphs}.
+\bibitem{bennett} P. Bennett and A. Frieze.
+\href{https://arxiv.org/abs/2301.00085}{On the chromatic number of random regular hypergraphs}.
+\bibitem{cdg} C. Cooper, M. Dyer and C. Greenhill.
+Sampling regular graphs and a peer-to-peer network, with
+\href{https://arxiv.org/abs/1203.6111}{corrigendum}.
+\bibitem{ty} K. Tikhomirov and P. Youssef.
+\href{https://arxiv.org/abs/2007.02729}{Sharp Poincar\'e and log-Sobolev inequalities for the switch chain on regular bipartite graphs}.
+\bibitem{curve} Y. J. Kraakman and C. Stegehuis (2025).
+\href{https://doi.org/10.1093/comnet/cnaf007}{Hypercurveball algorithm for sampling hypergraphs with fixed degrees}.
+\bibitem{behrens} S. Behrens, C. Erbes, M. Ferrara, S. G. Hartke, B. Reiniger, H. Spinoza and C. Tomlinson (2013).
+\href{https://doi.org/10.37236/3414}{New results on degree sequences of uniform hypergraphs}.
+\bibitem{hubai} A. Hubai, T. R. Mezei, F. B\'eres, A. Bencz\'ur and I. Mikl\'os (2024).
+\href{https://doi.org/10.1371/journal.pone.0303155}{Constructing and sampling partite, 3-uniform hypergraphs with given degree sequence}.
 \bibitem{bochner} A.-S. Boudou, P. Caputo, P. Dai Pra and G. Posta.
 \href{https://arxiv.org/abs/math/0505533}{Spectral gap estimates for interacting particle systems via a Bochner-type identity}.
 \bibitem{clr} P. Caputo, T. M. Liggett and T. Richthammer.

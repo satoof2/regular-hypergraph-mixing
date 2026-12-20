@@ -29,7 +29,7 @@
 {\sffamily\color{sea}疎な場合から完全系の近くまでを含む全次数評価}
 \end{center}
 \begin{abstract}
-各頂点の次数を固定したまま二辺の間で一点ずつを交換し、各時刻で辺の重複を禁じる。この連鎖について、一様度 $r$ を固定すると、実現可能な正則次数 $d$ に一様にスペクトルギャップが $\min(d,D-d)/(nd^2)$ と同じオーダーになることを示す。ここで $D=\binom{n-1}{r-1}$ である。従って最悪初期状態からも多項式時間で混合する。下界の鍵は、交換による関数の変化の二乗を重みに用いて、局所的な辺の出現頻度を評価することである。上界は二点共次数の変化から得る。付録では中間密度での先頭定数と、指定次数の幅が1以下の場合を扱う。
+各人が同じ回数だけ参加する同人数の班を、二班から一人ずつ交換して無作為化する。どの時点でも同じ顔ぶれの班を二つ作れないとき、初期の班分けの影響は何歩で消えるか。単純な $d$ 正則 $r$ 一様ハイパーグラフ上で、休止と棄却も一歩に数える。$r$ を固定し、$D=\binom{n-1}{r-1}$ とすると、非自明な全実現空間でスペクトルギャップは一様に $\Theta_r(\min(d,D-d)/(nd^2))$ となる。従って最悪初期状態からも多項式時間で混合する。下界には交換勾配の二乗で重み付けした局所配置の評価を、上界には二頂点が共有する辺の数を用いる。
 \end{abstract}
 \setcounter{tocdepth}{1}
 \tableofcontents
@@ -46,6 +46,9 @@ $Y_I,C_\ell$ & 頂点集合の共次数とその正規化した値\\
 \bottomrule\end{tabular}
 \clearpage
 \section{交換連鎖と緩和時間}
+二人が何度も同じ班になるのは偶然だろうか。全員が $d$ 回ずつ、毎回 $r$ 人の班に参加するとする。同じ顔ぶれの班を重ねず、条件を満たす班分け全体から一様に選ぶ。一人の同席相手は延べ $d(r-1)$ 人だから、対称性により特定の二人の同席回数の平均は $d(r-1)/(n-1)$ である。では、全ペアのうち最多の同席回数が観測値以上になる確率はどれほどか。このような問いに標本を使って答えるには、手元の班分けから交換を何回繰り返せばよいかを知りたい。同席回数は第6節で連鎖の遅さを検出する量として再び現れる。
+\paragraph{状態と一歩の定義。}
+
 頂点集合を $[n]=\{1,\ldots,n\}$ とする。相異なる $m=nd/r$ 個の $r$ 元集合からなる族のうち、どの頂点も丁度 $d$ 個の集合に属するものを集めて $\Omega$ とする。各集合を辺と呼ぶ。異なる辺が何点を共有するかに制限はない。一様度 $r\ge2$ を固定し、$|\Omega|\ge2$ と仮定する。
 
 確率 $1/2$ で休止する。残りの場合は異なる二辺の無順序対を一様に選び、各辺から独立に一点ずつ一様に選ぶ。どちらの点も相手の辺の外にあり、交換でできる二辺が相異なり、いずれも交換前には存在しない場合に限り、選んだ点を交換する。棄却も一歩と数える。各提案には逆提案が一意に対応するので、遷移行列 $P$ は一様分布 $\pi$ に関して可逆である。
@@ -86,7 +89,23 @@ $\delta D\le d\le(1-\delta)D$ & $\Theta_\delta(D)$ & $\Theta_{r,\delta}(n^r)$\\
 $d=D-1$ & $1$ & $\Theta_r(n^{2r-1})$\\\bottomrule
 \end{tabular}\end{center}
 
-\paragraph{関連研究。}
+\paragraph{辺数に比例する歩数では足りない例。}
+$r\ge3$、$r\mid n$、$d=D-1$ とする。欠けている $k=n/r$ 辺は頂点集合の分割をなす。交換が成功すれば、挿入した二辺から元の二辺を復元する逆提案がある。挿入する二辺は欠けている辺から選ぶので、成功する提案は高々 $r^2\binom{k}{2}$ 通りである。従って固定した $C>0$ に対し
+\[
+ \Pr(\lfloor Cm\rfloor\text{ 歩以内に一度でも動く})
+ \le \frac{Ck(k-1)}{2(m-1)}=O_r(n^{2-r}).
+\]
+初めに欠けていた特定の一辺が一様分布の下で欠ける確率は $1/D$ である。この事象で比較すると全変動距離は $1-o(1)$ となる。一方、標本を一つ作るだけなら、頂点を一様に並べて $r$ 個ずつ区切り、その分割の補集合を取ればよい。各分割を与える順列の数は $k!(r!)^k$ で一定である。
+
+\subsection{関連研究と応用}
+\paragraph{標本の使い道。}
+無作為な正則一様ハイパーグラフについて、ハミルトン閉路の存在 \cite{dudek} や彩色数・独立数 \cite{bennett} が研究されている。ネットワーク分析では、Chodrow \cite{chodrow} が頂点次数と辺サイズを保つ帰無モデルで三角形の形成や次数の相関を調べ、Nakajima ら \cite{nakajima} は保存する構造を変えて伝播と進化ゲームを比較した。こうしたデータでは参加回数や班の人数が不均一なことも多い。
+
+\paragraph{更新規則と停止の判断。}
+Chodrow \cite{chodrow} は二辺の中身を再配分し、Hypercurveball \cite{curve} は二頂点がどの辺に属するかを再配分する。Landry ら \cite{landry} は重複辺を許す配置モデルで、最初の標本までの待ち時間と標本間隔を統計的に診断する。本稿が評価するのは、各時刻で辺の重複を禁じる一点交換で、どの初期状態からでも分布が一様分布に近づくまでの歩数である。上の例が示すように、必要な歩数はどちらの側で交換を提案するかにも依存する。
+
+\paragraph{グラフと接続行列。}
+通常の正則グラフの交換連鎖の多項式混合は Cooper ら \cite{cdg} に遡る。Tikhomirov と Youssef \cite{ty} は正則二部グラフの一定の次数範囲で鋭い Poincar\'e 不等式を示した。
 接続行列で単純性はすべての列が異なるという条件に対応する。Fu、Qin、Wang \cite{fqw} が扱う固定周辺和の交換連鎖では重複列が許される。相異列に制限すると遷移が失われるので、そのギャップ下界を直接適用できない。Dyer ら \cite{dyer} は二部グラフの実現を生成した後に棄却判定を行う。正則な場合の同論文の定理1.4の十分条件 $\binom m2<\binom nr$ は、固定された中間密度では小さい側でも成立しない。本稿の連鎖は各時刻で単純性を保つ。
 
 \paragraph{証明の流れ。}
@@ -96,6 +115,8 @@ $d=D-1$ & $1$ & $\Theta_r(n^{2r-1})$\\\bottomrule
 
 そこで第3節では、局所パターンを数える前に測度を変える。離れた交換で勾配が大きく変化するなら、その変化自体から必要な下界が得られる。変化が小さいなら、重みを付けた後もドリフト評価を適用できる。第4、5節は後者を扱う。第6節では重みを変えて同じ評価を使い、オーダーの一致する上界を導く。
 \section{連結性と時間の正規化}
+混合時間を問うには、まず交換で全実現を結べる必要がある。Behrens ら \cite[命題3.2]{behrens} は一般の次数列では単純性を保つ二辺交換で結べない例を与えた。三部3一様の場合には、Hubai ら \cite[定理12]{hubai} が一部の次数幅が高々1という条件で連結性を示した。以下では部への分割を課さず、例外となる一頂点を許して直径も評価する。
+
 \begin{prop}
 指定次数列からある一頂点の項を除いたとき、残りの最大値と最小値の差が1以下なら、実現の交換グラフは連結である。直径は $r(r-1)\min(m,\binom nr-m)$ 以下である。
 \end{prop}
@@ -410,7 +431,28 @@ $p\ge\eta$ のとき $\xi=\max_{i\ne j}|w_{ij}-(1-p)|$ とする。式 \eqref{we
 \appendix
 \input{constant}
 \input{degrees}
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{chodrow} P. S. Chodrow (2020).
+\href{https://arxiv.org/abs/1902.09302}{Configuration models of random hypergraphs}.
+\bibitem{nakajima} K. Nakajima, K. Shudo and N. Masuda (2021).
+\href{https://arxiv.org/abs/2106.12162}{Randomizing hypergraphs preserving degree correlation and local clustering}.
+\bibitem{landry} N. Landry, Y. Luo and P. S. Chodrow (2026).
+\href{https://arxiv.org/abs/2612.22473}{Sampling from the hypergraph configuration model}. Preprint.
+\bibitem{dudek} A. Dudek, A. Frieze, A. Ruci\'nski and M. \v{S}ileikis.
+\href{https://arxiv.org/abs/1304.1426}{Loose Hamilton cycles in regular hypergraphs}.
+\bibitem{bennett} P. Bennett and A. Frieze.
+\href{https://arxiv.org/abs/2301.00085}{On the chromatic number of random regular hypergraphs}.
+\bibitem{cdg} C. Cooper, M. Dyer and C. Greenhill.
+Sampling regular graphs and a peer-to-peer network, with
+\href{https://arxiv.org/abs/1203.6111}{corrigendum}.
+\bibitem{ty} K. Tikhomirov and P. Youssef.
+\href{https://arxiv.org/abs/2007.02729}{Sharp Poincar\'e and log-Sobolev inequalities for the switch chain on regular bipartite graphs}.
+\bibitem{curve} Y. J. Kraakman and C. Stegehuis (2025).
+\href{https://doi.org/10.1093/comnet/cnaf007}{Hypercurveball algorithm for sampling hypergraphs with fixed degrees}.
+\bibitem{behrens} S. Behrens, C. Erbes, M. Ferrara, S. G. Hartke, B. Reiniger, H. Spinoza and C. Tomlinson (2013).
+\href{https://doi.org/10.37236/3414}{New results on degree sequences of uniform hypergraphs}.
+\bibitem{hubai} A. Hubai, T. R. Mezei, F. B\'eres, A. Bencz\'ur and I. Mikl\'os (2024).
+\href{https://doi.org/10.1371/journal.pone.0303155}{Constructing and sampling partite, 3-uniform hypergraphs with given degree sequence}.
 \bibitem{bochner} A.-S. Boudou, P. Caputo, P. Dai Pra and G. Posta.
 \href{https://arxiv.org/abs/math/0505533}{Spectral gap estimates for interacting particle systems via a Bochner-type identity}.
 \bibitem{clr} P. Caputo, T. M. Liggett and T. Richthammer.

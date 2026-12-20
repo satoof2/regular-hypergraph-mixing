@@ -2,6 +2,10 @@
 
 [English PDF](main.pdf) · [日本語版 PDF](ja/main.pdf) · [日本語版 LaTeX](ja/main.tex)
 
+大学1年生向けの図解「6人の班分けでわかるハイパーグラフと交換連鎖」　[配布用 PDF](ja/guide.pdf) · [操作できる HTML](ja/guide.html)（保存してブラウザで開く）
+
+[関連研究と応用の再調査（日本語）](ja/related-work.md)
+
 [Main proof](main.tex) · [Interior densities](constant.tex) · [Almost regular degrees](degrees.tex)
 
 日本語版は本文・付録を含む全訳です。本文では、全次数にわたる急速混合とスペクトルギャップの上下界を扱います。付録Aの中間密度での先頭定数と付録Bのほぼ正則系への拡張は、本文とは別の証明案です。

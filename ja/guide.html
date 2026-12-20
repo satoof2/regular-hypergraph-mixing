@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=800">
+<title>6人の班分けでわかるハイパーグラフと交換連鎖</title>
+<style>
+*{box-sizing:border-box}
+body{background:#e4eced;color:#16334b;font:15px/1.6 "Hiragino Sans",sans-serif;margin:0}
+section{width:210mm;min-height:297mm;background:white;margin:18px auto;padding:11mm 15mm 26mm;position:relative}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center}
+header,footer{font-size:13px;color:#126c69;letter-spacing:.06em}
+header{border-bottom:2px solid;padding-bottom:9px;font-weight:bold}
+footer{position:absolute;bottom:11mm;left:15mm;right:15mm;border-top:1px solid #aec7c7;padding-top:8px}
+h1{font-size:30px;line-height:1.4;margin:19px 0 8px}
+h2{font-size:20px;margin:16px 0 6px;color:#076863}
+p{margin:6px 0 12px}
+figure,aside{background:#eff6f6;margin:12px 0;padding:12px 18px;border-radius:10px}
+aside{background:#fff4e4;border-left:5px solid #c75a23}
+small,figcaption{font-size:14px;display:block}
+figcaption{text-align:center;margin-top:8px}
+svg{display:block;width:100%}
+text{font: bold 17px sans-serif;fill:#16334b;text-anchor:middle;dominant-baseline:central}
+b{color:#006a65}
+strong{color:#a53e12}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid figure{margin:4px 0;text-align:center}
+.edge{display:flex;gap:7px;justify-content:center;border:1.5px solid #669997;padding:5px 12px;border-radius:30px;background:white;margin:6px auto;width:fit-content}
+i,button{font:bold 17px/32px sans-serif;font-style:normal;text-align:center;background:#e1eeef;border-radius:50%;width:32px;color:#183549;border:0}
+.hot{background:#b94313;color:white}
+.cool{background:#006965;color:white}
+button{cursor:pointer}
+button:hover{outline:2px solid #17354a}
+.arrow{font-size:29px;color:#006965}
+.center{text-align:center}
+.steps{display:grid;grid-template-columns:105px auto;gap:7px 10px}
+.steps b{border-right:2px solid #b2d5d1}
+#result{min-height:56px}
+.chart{display:grid;grid-template-columns:80px repeat(10,1fr);text-align:center;align-items:center;font:14px/1.6 sans-serif;gap:3px}
+.bar{height:56px;background:linear-gradient(to top,transparent 9%,#bf4c1b 9% 11%,transparent 11%),linear-gradient(to top,#09817a var(--p),#d9e8e8 var(--p))}
+.chart span:first-child{text-align:left}
+input{width:70%;accent-color:#006965}
+@page{size:A4;margin:0}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{margin:0;height:296mm;min-height:0;break-after:page}section:last-of-type{break-after:auto}.web{display:none}}
+</style>
+<section>
+<header>交換連鎖の急速混合　｜　大学1年生のための補足資料<span>01 / 03</span></header>
+<h1>3人の班を、1本の辺で表す</h1>
+<p>6人の学生に 1 から 6 までの番号をつけます。誰と誰が同じ班なのかを記録したいとき、3人をまとめて囲んでみましょう。この囲みがハイパーグラフの「辺」です。</p>
+<div class="grid">
+<figure><b>普通のグラフ</b>
+<svg viewBox="0 0 270 160">
+<path d="M135 30L56 130H214Z" stroke="#477084" stroke-width="3" fill="none"/>
+<g class="tri"></g></svg>
+2人の関係が <b>3本</b><small>{1, 2}　{2, 3}　{1, 3}</small></figure>
+<figure><b>ハイパーグラフ</b>
+<svg viewBox="0 0 270 160">
+<ellipse cx="135" cy="80" rx="125" ry="78" fill="#c5e9df" stroke="#00766d" stroke-width="2"/>
+<g class="tri"></g></svg>
+3人の班が <b>1本</b><small>{1, 2, 3}</small></figure>
+</div>
+<p>一人ひとりを<b>頂点</b>と呼びます。<b>ハイパーグラフ</b>とは、頂点の集まりと、頂点をいくつかまとめた辺の集まりを合わせたものです。一般には辺ごとに人数が違ってもかまいません。</p>
+<h2>「単純・正則・一様」を図から読む</h2>
+<p>今度は一人が複数の班に参加します。下の図で、学生 2 が入っている囲みを数えてください。</p>
+<figure>
+<svg viewBox="0 0 640 175">
+<g fill="#96dccc" fill-opacity=".45" stroke="#00766d" stroke-width="2">
+<rect x="24" y="12" width="422" height="62" rx="31"/><rect x="24" y="101" width="422" height="62" rx="31"/></g>
+<g fill="#ffc16e" fill-opacity=".22" stroke="#b75019" stroke-dasharray="7 4" stroke-width="2">
+<path d="M60 4H174V87H307V171H60Z"/><path d="M185 4H410V171H318V77H185Z"/></g>
+<g id="overlap"></g>
+<text x="538" y="27">実線の班</text><text x="538" y="58">123　456</text>
+<text x="538" y="112">破線の班</text><text x="538" y="143">156　234</text>
+</svg>
+<figcaption id="caption"></figcaption></figure>
+<div class="steps">
+<b>一様</b><div>どの班も同じ人数。ここでは 1 班に <b>r = 3</b> 人なので「3一様」です。</div>
+<b>正則</b><div>一人が参加する班の数を<b>次数</b>と呼びます。全員が <b>d = 2</b> 班に参加します。</div>
+<b>単純</b><div>同じ顔ぶれの班は一つだけ。班の中にも同じ人を二度入れません。</div>
+</div>
+<aside><b>人数を二通りに数える</b>　延べ参加人数は 6 人 × 2 班 ＝ 4 班 × 3 人 ＝ 12。<br>頂点数を n、辺の数を m と書けば、いつでも <b>nd = mr</b> が成り立ちます。</aside>
+<footer>単純正則一様ハイパーグラフの交換連鎖の急速混合　／　第1節<span>基本用語</span></footer>
+</section>
+<section>
+<header>交換連鎖の急速混合　｜　大学1年生のための補足資料<span>02 / 03</span></header>
+<h1>1 と 4 を交換してもいい？</h1>
+<p>まず、班が 123 と 456 の二つだけの場合を考えます。123 は {1, 2, 3} の略で、並び順は自由です。各班から一人ずつ選び、互いの班へ移す操作を<b>交換</b>と呼びます。</p>
+<figure>
+<svg viewBox="0 0 640 185">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#355373"/></marker></defs>
+<text x="108" y="15">交換前</text><text x="532" y="15">交換後</text>
+<g id="swap"></g>
+<path d="M215 67C320 67 320 147 425 147" stroke="#b94313" fill="none" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M215 147C320 147 320 67 425 67" stroke="#006965" fill="none" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arr)"/>
+<text x="264" y="49">1</text><text x="264" y="164">4</text>
+</svg>
+<figcaption><b>採用</b>　423 は 234 と同じ班です。新しい班 234 と 156 ができます。</figcaption>
+</figure>
+<p>1 と 4 は一つの班を抜けて一つの班に入ります。残りの4人はそのままです。だから<b>全員の次数</b>が保たれ、<b>各班の人数</b>も変わりません。</p>
+<h2>ほかに 234 と 156 もある場合</h2>
+<figure>
+<div class="row center">
+<div>選んだ2班<div id="pick"></div></div>
+<div class="arrow">→</div>
+<div>交換の候補<div id="candidate"></div></div>
+<div style="border-left:1px solid #a0baba;padding-left:28px">残りの2班<div class="edges">234 156</div></div>
+</div>
+<div id="result" aria-live="polite"></div>
+<small class="web">左の上下の班から一人ずつクリックして、判定を試せます。次は 2 と 4 を選んでみましょう。</small>
+</figure>
+<h2>交換を決めるチェックリスト</h2>
+<div class="steps">
+<b>① 選ぶ人</b><div>二人とも相手の班にいないか？　例えば 123 と 234 で 2 と 4 を交換すると、後者が 232 になり、2 が二度出てしまいます。</div>
+<b>② 新しい班</b><div>できる2班は互いに異なり、どちらも交換前の班一覧にないか？　123 と 234 で 1 と 4 を交換しても、元の2班が入れ替わるだけです。</div>
+</div>
+<aside><b>練習</b>　4班の例で、123 の 2 と 456 の 4 を交換したらどうなるでしょう？<br><small>答え　134 と 256 ができます。どちらも元の4班にないので採用です。</small></aside>
+<footer>交換できないときは、班分け全体をそのまま残します。<span>交換規則</span></footer>
+</section>
+<section>
+<header>交換連鎖の急速混合　｜　大学1年生のための補足資料<span>03 / 03</span></header>
+<h1>何歩で、最初の班分けを忘れる？</h1>
+<p>班分け全体を一つの<b>状態</b>と呼びます。今の状態から、次の手順を何度も繰り返すのが<b>交換連鎖</b>です。コインを投げるところから、次の状態が決まるまでが 1 歩です。</p>
+<figure>
+<svg viewBox="0 0 640 160">
+<path d="M93 80H134V28H209M134 80V119H209M408 119H465V84H505M465 119V142H505" stroke="#355373" fill="none" stroke-width="2"/>
+<g fill="#fff" stroke="#6ca7a6"><rect x="1" y="54" width="92" height="52" rx="13"/><rect x="209" y="6" width="199" height="44" rx="13"/><rect x="209" y="83" width="199" height="72" rx="13"/></g>
+<text x="47" y="80">コイン</text><text x="172" y="15">½</text><text x="172" y="105">½</text>
+<text x="309" y="28">休む</text><text x="309" y="105">異なる2班を選び</text><text x="309" y="132">各班から一人選ぶ</text>
+<text x="570" y="84">採用 → 交換</text><text x="570" y="142">棄却 → 維持</text>
+</svg>
+<figcaption>どの班のペアも同じ確率で選び、各班では独立に、全員を同じ確率で選びます。</figcaption>
+</figure>
+<p><strong>休みも棄却も 1 歩</strong>と数えます。交換を元に戻す提案も同じ確率で出るので、すべての状態が同じ確率で出る分布（<b>一様分布</b>）から始めると、1 歩後も一様です。</p>
+<h2>6人を3人ずつ、2班に分ける実験</h2>
+<p>1 の仲間を残り5人から二人選べば、もう一つの班も決まります。全部で 5 × 4 ÷ 2 = 10 通り。最初を 123 と 456 に固定して、同じ実験を何度も繰り返すとします。</p>
+<figure>
+<small>各列は「1 がいる班」。棒はその班が出る確率で、上端が 100%、横線が 10% です。</small>
+<div id="bars"></div>
+<div class="web row"><label for="time">最下段の歩数</label><input id="time" type="range" min="2" max="12" value="5"></div>
+<figcaption id="numbers"></figcaption>
+</figure>
+<p>1 歩目は半分の確率で休みます。交換する場合は 3 × 3 = 9 通りがすべて成功し、行き先も別々です。ほかの各状態に移る確率は ½ × 1/9 = 1/18 です。</p>
+<aside><b>混合時間とは</b>　どの状態から出発しても、全体の分布が一様分布に十分近づくまでの最小歩数を<b>混合時間</b>と呼びます。原稿の定理1は、班の人数を固定すれば、混合時間を学生数の多項式で上から抑えられると述べています（許容する誤差も固定）。</aside>
+<footer>グラフは各歩の確率を計算したものです。<span>混合時間</span></footer>
+</section>
+<script>
+const el=id=>document.getElementById(id);
+function dot(x,y,n,color='white'){
+ return `<circle cx="${x}" cy="${y}" r="18" fill="${color}" stroke="#265670"/><text x="${x}" y="${y}" style="fill:${color=='white'?'#16334b':'white'}">${n}</text>`
+}
+document.querySelectorAll('.tri').forEach(g=>g.innerHTML=dot(135,36,1)+dot(64,120,2)+dot(206,120,3));
+el('overlap').innerHTML=[1,2,3,5,6,4].map((n,i)=>dot([110,248,365][i%3],i<3?43:132,n)).join('');
+el('caption').textContent='123 は {1, 2, 3} の略。学生 2 は実線の 123 と破線の 234 に参加します。';
+el('swap').innerHTML=['123','456','423','156'].map((s,i)=>{
+ const x=i<2?10:434,y=i%2?147:67;
+ return `<rect x="${x}" y="${y-30}" width="196" height="60" rx="30" fill="white" stroke="#669997"/>`+
+ [...s].map((n,j)=>dot(x+42+56*j,y,n,n==1?'#b94313':n==4?'#006965':'white')).join('')
+}).join('');
+let a='1',b='4';
+function edge(s,pick=false){
+ const tag=pick?'button':'i';
+ return '<div class="edge">'+[...s].map(n=>`<${tag} class="${n===a?'hot':n===b?'cool':''}" ${pick?'aria-pressed="'+(n===a||n===b)+'"':''}>${n}</${tag}>`).join('')+'</div>'
+}
+el('pick').innerHTML=edge('123',true)+edge('456',true);
+document.querySelector('.edges').innerHTML=edge('234')+edge('156');
+function check(){
+ const sort=s=>[...s].sort().join('');
+ const x=sort('123'.replace(a,b)),y=sort('456'.replace(b,a));
+ el('candidate').innerHTML=edge(x)+edge(y);
+ el('result').innerHTML=['123','456','234','156'].some(s=>s===x||s===y)?
+ '<strong>棄却</strong>　234 と 156 はすでにあります。交換すると同じ顔ぶれの班が二つずつできてしまうので、元の4班を残します。':
+ `<b>採用</b>　${x} と ${y} はどちらも新しい班です。交換後の4班は ${x}、${y}、234、156 です。`;
+}
+el('pick').onclick=e=>{
+ if(e.target.tagName!=='BUTTON')return;
+ const n=e.target.textContent;
+ if(+n<=3)a=n;else b=n;
+ document.querySelectorAll('button').forEach(t=>{
+ t.className=t.textContent===a?'hot':t.textContent===b?'cool':'';
+ t.setAttribute('aria-pressed',!!t.className)
+ });
+ check()
+};
+check();
+const states='123 124 125 126 134 135 136 145 146 156'.split(' ');
+function draw(t){
+ const p=.1+.9*(4/9)**t,q=(1-p)/9;
+ el('bars').innerHTML='<div class="chart"><span></span>'+states.map(s=>'<span>'+s+'</span>').join('')+
+ '</div>'+[0,1,t].map(step=>`<div class="chart"><span>${step} 歩後</span>`+
+ states.map((s,i)=>`<div class="bar" style="--p:${10+(i?-10:90)*(4/9)**step}%"></div>`).join('')+'</div>').join('');
+ el('numbers').textContent=t+' 歩後　最初の状態 '+(100*p).toFixed(2)+'%　／　ほかの9状態はそれぞれ '+(100*q).toFixed(2)+'%';
+}
+el('time').oninput=e=>draw(+e.target.value);
+draw(5);
+let previous;
+window.onbeforeprint=()=>{previous=[a,b];a='1';b='4';el('pick').firstChild.firstChild.click();draw(5)};
+window.onafterprint=()=>{[a,b]=previous;el('pick').querySelectorAll('button')[+a-1].click();draw(+el('time').value)};
+</script></html>
